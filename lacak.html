@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cek Resi dan Lacak Pengiriman Paket | Shipper</title>
+<meta name="description" content="Cek resi Shipper untuk melihat status pengiriman dan riwayat perjalanan paket. Masukkan hingga 10 nomor resi sekaligus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 10 41 41'%3E%3Cpath fill='%23E5352D' d='M24 39l8-18h7l-8 18zM35 39l8-18h7l-8 18zM46 39l8-18h7l-8 18z'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#141617">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;700&amp;family=Sofia+Sans+Extra+Condensed:wght@800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="lacak.css">
+<script src="nav.js" defer></script>
+<script src="lacak.js" defer></script>
+<meta name="robots" content="noindex,nofollow"><link rel="stylesheet" href="review.css"></head>
+<body>
+<a class="skip" href="#main">Langsung ke konten</a>
+<header class="site-header on-ink">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Shipper, ke beranda"><img src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/logo-shipper.png?ssl=1" width="142" height="48" alt=""></a>
+    <nav class="nav" aria-label="Utama">
+      <ul>
+        <li>
+          <button class="nav-item" type="button" aria-expanded="false" aria-controls="menu-layanan">Layanan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu" id="menu-layanan">
+            <div class="wrap menu-inner">
+              <div class="road" aria-hidden="true"></div>
+              <ul class="stages">
+              <li><a href="#" data-soon><small>Masuk</small><b>Freight Forwarding</b><span>Ekspor, impor, bea cukai</span></a></li>
+              <li><a href="layanan-contract-logistics.html"><small>Angkut</small><b>Contract Logistics</b><span>Truk, kereta, kapal, hauling, proyek</span></a></li>
+              <li><a href="#" data-soon><small>Simpan</small><b>Fulfillment</b><span>Gudang, stok, pick &amp; pack</span></a></li>
+              <li><a href="#" data-soon><small>Jual</small><b>E-Commerce Enabler</b><span>Aloshop: toko, live shopping, affiliate</span></a></li>
+              <li><a href="#" data-soon><small>Kirim</small><b>Agregator Logistik</b><span>Banyak kurir, satu platform</span></a></li>
+              </ul>
+              <a class="pakde" href="#" data-soon><b>Auto Pakde</b> <span>Perawatan armada</span></a>
+            </div>
+          </div>
+        </li>
+        <li>
+          <button class="nav-item" type="button" aria-expanded="false" aria-controls="menu-industri">Industri <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+          <div class="menu" id="menu-industri">
+            <div class="wrap menu-inner">
+              <div class="road" aria-hidden="true"></div>
+              <div class="groups">
+                <div><h2>Brand &amp; e-commerce</h2><ul class="menu-list"><li><a href="industri-fmcg.html">FMCG</a></li><li><a href="#" data-soon>Kecantikan</a></li><li><a href="#" data-soon>Fashion &amp; Lifestyle</a></li><li><a href="#" data-soon>Elektronik</a></li><li><a href="#" data-soon>Alat Rumah Tangga</a></li><li><a href="#" data-soon>Hobi &amp; Olahraga</a></li><li><a href="#" data-soon>Farmasi</a></li><li><a href="#" data-soon>Barang Mewah</a></li></ul></div>
+                <div><h2>Industri &amp; proyek</h2><ul class="menu-list"><li><a href="#" data-soon>Otomotif</a></li><li><a href="#" data-soon>Barang Industri</a></li></ul></div>
+              </div>
+            </div>
+          </div>
+        </li>
+        <li><a class="nav-item" href="#" data-soon>Studi Kasus</a></li>
+        <li><a class="nav-item" href="#" data-soon>Insight</a></li>
+      </ul>
+    </nav>
+    <div class="bar-actions">
+      <a class="btn btn-line" data-lacak href="lacak.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg> Lacak</a>
+      <a class="btn btn-red" href="index.html#kontak">Konsultasi</a>
+      <button class="burger" type="button" aria-expanded="false" aria-controls="sheet" aria-label="Menu"><svg class="i-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg><svg class="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    </div>
+  </div>
+  <div class="sheet" id="sheet" hidden>
+    <form class="sheet-resi field" action="lacak.html" data-resi-form>
+      <label for="sheet-resi">Nomor resi</label>
+      <input id="sheet-resi" name="resi" autocomplete="off" autocapitalize="characters" spellcheck="false">
+      <button class="btn btn-red" type="submit">Lacak</button>
+    </form>
+    <details>
+      <summary>Layanan <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <ul><li><a href="#" data-soon>Freight Forwarding</a></li><li><a href="layanan-contract-logistics.html">Contract Logistics</a></li><li><a href="#" data-soon>Fulfillment</a></li><li><a href="#" data-soon>E-Commerce Enabler</a></li><li><a href="#" data-soon>Agregator Logistik</a></li><li><a href="#" data-soon>Auto Pakde</a></li></ul>
+    </details>
+    <details>
+      <summary>Industri <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
+      <h2>Brand &amp; e-commerce</h2>
+      <ul><li><a href="industri-fmcg.html">FMCG</a></li><li><a href="#" data-soon>Kecantikan</a></li><li><a href="#" data-soon>Fashion &amp; Lifestyle</a></li><li><a href="#" data-soon>Elektronik</a></li><li><a href="#" data-soon>Alat Rumah Tangga</a></li><li><a href="#" data-soon>Hobi &amp; Olahraga</a></li><li><a href="#" data-soon>Farmasi</a></li><li><a href="#" data-soon>Barang Mewah</a></li></ul>
+      <h2>Industri &amp; proyek</h2>
+      <ul><li><a href="#" data-soon>Otomotif</a></li><li><a href="#" data-soon>Barang Industri</a></li></ul>
+    </details>
+    <a href="#" data-soon>Studi Kasus</a>
+    <a href="#" data-soon>Insight</a>
+    <a class="btn btn-red" href="index.html#kontak">Konsultasi</a>
+  </div>
+</header>
+<main id="main" tabindex="-1">
+  <div class="wrap track">
+    <div class="track-form">
+      <h1 class="h-display">Lacak pengiriman</h1>
+      <p id="resi-help">Masukkan hingga 10 nomor resi, pisahkan dengan koma atau baris baru.</p>
+      <noscript><p class="field-error">Pelacakan memerlukan JavaScript. Aktifkan JavaScript di browser Anda.</p></noscript>
+      <form id="track" class="field" novalidate>
+        <label for="resi">Nomor resi</label>
+        <div class="track-row">
+          <textarea id="resi" name="resi" rows="3" aria-describedby="resi-help resi-error" autocomplete="off" autocapitalize="characters" spellcheck="false"></textarea>
+          <button class="btn btn-red" type="submit">Lacak paket</button>
+        </div>
+        <div id="resi-error" class="field-error" role="alert"></div>
+      </form>
+      <div class="examples">
+        <span>Coba contoh:</span>
+        <button type="button" data-demo="SHP-DEMO-001">SHP-DEMO-001</button>
+        <button type="button" data-demo="SHP-DEMO-002">SHP-DEMO-002</button>
+        <button type="button" data-demo="SHP-DEMO-003">SHP-DEMO-003</button>
+      </div>
+    </div>
+    <figure class="where">
+      <div class="label" aria-hidden="true">
+        <div class="label-row"><div class="label-cell"><small>Dari</small><b>Jakarta (CGK)</b></div><div class="label-cell"><small>Ke</small><b>Makassar (UPG)</b></div></div>
+        <div class="where-code"><div class="barcode"></div><span>SHP-DEMO-001</span></div>
+      </div>
+      <figcaption>Nomor resi tercetak di bawah barcode pada label paket. Contoh label.</figcaption>
+    </figure>
+  </div>
+  <section class="results" aria-live="polite" aria-busy="false">
+    <div class="wrap" id="results"></div>
+  </section>
+  <aside class="bulk" hidden>
+    <div class="wrap">
+      <h2>Kirim banyak paket setiap hari?</h2>
+      <a class="btn btn-line" href="index.html#perjalanan">Lihat cara Shipper mengelolanya</a>
+    </div>
+  </aside>
+</main>
+<footer class="site-footer on-ink">
+  <div class="wrap">
+    <div class="foot">
+      <div><img src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/logo-shipper.png?ssl=1" width="142" height="48" alt="Shipper"><address>Jl. Ir. H. Juanda 3 No.17-19B, Gambir, Jakarta Pusat 10120</address></div>
+      <div><h2>Layanan</h2><ul><li><a href="#" data-soon>Freight Forwarding</a></li><li><a href="layanan-contract-logistics.html">Contract Logistics</a></li><li><a href="#" data-soon>Fulfillment</a></li><li><a href="#" data-soon>E-Commerce Enabler</a></li><li><a href="#" data-soon>Agregator Logistik</a></li><li><a href="#" data-soon>Auto Pakde</a></li></ul></div>
+      <div><h2>Jelajahi</h2><ul><li><a href="#" data-soon>Studi Kasus</a></li><li><a href="#" data-soon>Insight</a></li></ul></div>
+      <div><h2>Hubungi</h2><ul><li><a href="lacak.html">Lacak pengiriman</a></li><li><a href="index.html#kontak">Konsultasi</a></li></ul></div>
+    </div>
+    <p class="foot-note">Prototipe desain. Bukan situs resmi.</p>
+  </div>
+</footer>
+<script src="review.js"></script></body>
+</html>
