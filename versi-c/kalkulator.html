@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kalkulator Biaya Fulfillment | Shipper</title>
+<meta name="description" content="Hitung perkiraan biaya fulfillment per pesanan dan bandingkan dengan gudang sendiri.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#10243A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 10 41 41'%3E%3Cpath fill='%23E5352D' d='M24 39l8-18h7l-8 18zM35 39l8-18h7l-8 18zM46 39l8-18h7l-8 18z'/%3E%3C/svg%3E">
+<link rel="preload" href="hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+<link rel="stylesheet" href="review.css">
+</head>
+<body class="dalam">
+<a class="skip" href="#main">Langsung ke konten</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="Shipper, ke beranda"><img src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/logo-shipper.png?ssl=1" width="130" height="44" alt=""></a>
+    <nav id="nav" aria-label="Utama">
+      <details name="nav"><summary>Masalah Anda</summary>
+        <div class="drop"><ul class="drop-masalah">
+          <li><a href="index.html?masalah=ongkir#kotak">Turunkan biaya pengiriman</a></li>
+          <li><a href="index.html?masalah=gudang#kotak">Serahkan urusan gudang</a></li>
+          <li><a href="index.html?masalah=channel#kotak">Jualan di lebih banyak channel</a></li>
+          <li><a href="index.html?masalah=distribusi#kotak">Perluas distribusi antarkota</a></li>
+          <li><a href="index.html?masalah=berat#kotak">Angkut muatan berat</a></li>
+          <li><a href="index.html?masalah=impor#kotak">Urus ekspor dan impor</a></li>
+          <li><a href="index.html?masalah=armada#kotak">Rawat armada</a></li>
+        </ul></div>
+      </details>
+      <details name="nav"><summary>Layanan</summary>
+        <div class="drop"><ul class="drop-layanan">
+          <li><a href="fulfillment.html">Fulfillment</a></li>
+          <li><a href="contract-logistics.html">Contract Logistics</a></li>
+          <li><a href="index.html#layanan-freight">Freight Forwarding</a></li>
+          <li><a href="index.html#layanan-enabler">E-Commerce Enabler</a></li>
+          <li><a href="index.html#layanan-aggregator">Agregator Logistik</a></li>
+          <li><a href="index.html#layanan-workshop">Auto Pakde</a></li>
+        </ul></div>
+      </details>
+      <a href="industri-fmcg.html">Industri FMCG</a>
+      <a href="kalkulator.html">Kalkulator</a>
+      <a href="panduan-biaya-fulfillment.html">Panduan biaya</a>
+    </nav>
+    <a class="btn btn-garis" href="lacak.html">Lacak</a>
+    <button class="btn btn-merah" type="button" data-wa="saya ingin tahu biaya fulfillment.">WhatsApp</button>
+    <button class="burger" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main id="main">
+<section class="muka m-abu"><div class="wrap"><h1>Hitung biaya fulfillment.</h1><p class="lede">Isi perkiraan saja. Hasilnya langsung berubah, tanpa perlu meninggalkan nomor telepon.</p><p class="peringatan">Semua tarif di halaman ini adalah contoh untuk prototipe, bukan harga atau penawaran Shipper.</p></div></section>
+<section class="sec"><div class="wrap kalk">
+  <form id="kalk" novalidate>
+    <div><div class="isian"><label for="pesanan">Pesanan per bulan</label><input id="pesanan" name="pesanan" type="number" inputmode="numeric" value="3000" min="1" max="100000" step="1" required></div><label class="sr" for="geser">Geser pesanan per bulan</label><input id="geser" name="geser" type="range" min="100" max="20000" step="100"></div>
+    <div class="dua-kolom"><div class="isian"><label for="isi">Barang per pesanan</label><input id="isi" name="isi" type="number" inputmode="numeric" value="2" min="1" max="100" step="1" required></div><div class="isian"><label for="stok">Stok rata-rata (unit)</label><input id="stok" name="stok" type="number" inputmode="numeric" value="12000" min="0" max="10000000" step="1" required></div></div>
+    <div class="isian"><label for="ukuran">Ukuran barang</label><select id="ukuran" name="ukuran"><option value="kecil">Kecil, seperti skincare</option><option value="sedang">Sedang, seperti pakaian</option><option value="besar">Besar, seperti alat dapur</option></select></div>
+    <details class="lipat"><summary>Bandingkan dengan gudang sendiri</summary><div class="dua-kolom"><div class="isian"><label for="sewa">Sewa gudang per bulan (Rp)</label><input id="sewa" name="sewa" type="number" inputmode="numeric" value="0" min="0" step="1" required></div><div class="isian"><label for="staf">Jumlah staf</label><input id="staf" name="staf" type="number" inputmode="numeric" value="0" min="0" max="1000" step="1" required></div><div class="isian"><label for="gaji">Biaya per staf (Rp)</label><input id="gaji" name="gaji" type="number" inputmode="numeric" value="0" min="0" step="1" required></div><div class="isian"><label for="lain">Kemasan, listrik, sistem (Rp)</label><input id="lain" name="lain" type="number" inputmode="numeric" value="0" min="0" step="1" required></div></div></details>
+    <details class="lipat"><summary>Ubah tarif contoh</summary><div class="dua-kolom"><div class="isian"><label for="t-ruang">Simpan per m³ per bulan (Rp)</label><input id="t-ruang" name="t-ruang" type="number" inputmode="numeric" value="0" min="0" step="1" required></div><div class="isian"><label for="t-ambil">Pick &amp; pack per pesanan (Rp)</label><input id="t-ambil" name="t-ambil" type="number" inputmode="numeric" value="0" min="0" step="1" required></div><div class="isian"><label for="t-tambahan">Tiap barang tambahan (Rp)</label><input id="t-tambahan" name="t-tambahan" type="number" inputmode="numeric" value="0" min="0" step="1" required></div><div class="isian"><label for="t-terima">Terima barang per unit (Rp)</label><input id="t-terima" name="t-terima" type="number" inputmode="numeric" value="0" min="0" step="1" required></div></div></details>
+  </form>
+  <div class="struk"><div>
+    <p id="struk-salah" class="peringatan" hidden>Lengkapi angka yang ditandai untuk melihat hasil.</p>
+    <div id="struk-isi"><h2>Perkiraan per pesanan</h2><p class="besar-angka" id="r-per" aria-live="polite">Rp0</p><p>Belum termasuk ongkir dan pajak.</p>
+    <table><tbody><tr><th scope="row">Simpan stok</th><td id="r-simpan"></td></tr><tr><th scope="row">Pick &amp; pack</th><td id="r-ambil"></td></tr><tr><th scope="row">Kemasan</th><td id="r-kemas"></td></tr><tr><th scope="row">Terima barang</th><td id="r-terima"></td></tr><tr><th scope="row"><b>Total per bulan</b></th><td id="r-total"></td></tr><tr id="baris-sendiri"><th scope="row">Gudang sendiri per bulan</th><td id="r-sendiri"></td></tr></tbody></table>
+    <p id="r-banding" style="margin-bottom:18px;font-weight:650"></p><button class="btn btn-merah" type="button" id="kalk-wa" data-wa="">Bawa angka ini ke WhatsApp</button></div>
+  </div></div>
+</div></section>
+<section class="sec m-abu"><div class="wrap pisah"><h2>Kenapa penawaran asli bisa berbeda?</h2><p class="lede">Produk yang butuh suhu khusus, bundling, retur, atau jam operasional tertentu punya biaya tambahan. Lokasi gudang juga berpengaruh. <a href="panduan-biaya-fulfillment.html">Pelajari tiap komponen biaya</a>.</p></div></section>
+<section class="kontak" id="kontak" aria-labelledby="kontak-h">
+  <div class="wrap kontak-isi">
+    <div>
+      <h2 id="kontak-h">Ceritakan kiriman Anda.</h2>
+      <p>Tim Sales akan bertanya soal produk, volume, dan lokasi. Perkiraan saja cukup.</p>
+      <button class="btn btn-merah btn-besar" type="button" data-wa="saya ingin tahu biaya fulfillment.">Mulai chat WhatsApp</button>
+      <p class="kecil">Kirim pesan untuk memulai konsultasi dengan tim kami.</p>
+    </div>
+    <form class="formulir" id="lead" novalidate>
+      <h3>Lebih suka dihubungi?</h3>
+      <p class="kecil">Gunakan data contoh. Formulir ini tidak mengirim atau menyimpan data.</p>
+      <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" required></div>
+      <div class="isian"><label for="perusahaan">Perusahaan</label><input id="perusahaan" name="perusahaan" autocomplete="organization" required></div>
+      <div class="isian"><label for="telepon">Nomor WhatsApp</label><input id="telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 \-]{9,18}"></div>
+      <div class="isian"><label for="butuh">Kebutuhan Anda (opsional)</label><textarea id="butuh" name="butuh" rows="3"></textarea></div>
+      <button class="btn btn-tinta" type="submit">Minta dihubungi</button>
+      <p class="status" role="status"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+<footer class="kaki">
+  <div class="wrap kaki-isi">
+    <div><img src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/logo-shipper.png?ssl=1" width="130" height="44" alt="Shipper" loading="lazy">
+      <p>Jl. Ir. H. Juanda 3 No.17-19B, Gambir, Jakarta Pusat 10120</p></div>
+    <ul><li><a href="fulfillment.html">Fulfillment</a></li><li><a href="contract-logistics.html">Contract Logistics</a></li><li><a href="industri-fmcg.html">Industri FMCG</a></li></ul>
+    <ul><li><a href="kalkulator.html">Kalkulator biaya</a></li><li><a href="panduan-biaya-fulfillment.html">Panduan biaya fulfillment</a></li><li><a href="lacak.html">Lacak pengiriman</a></li></ul>
+    <p class="catatan">Prototipe desain Versi C, bukan situs resmi. Formulir, WhatsApp, tarif, dan pelacakan memakai data contoh. <a href="https://vincent-shipper.github.io/shipper-review-2027/">Bandingkan dengan Versi A</a></p>
+  </div>
+</footer>
+<dialog id="wa" aria-labelledby="wa-judul">
+  <form method="dialog">
+    <h2 id="wa-judul">Pesan WhatsApp Anda</h2>
+    <p>Ubah kalau perlu. Pesan baru terkirim setelah Anda menekan kirim di WhatsApp.</p>
+    <label for="wa-teks">Isi pesan</label>
+    <textarea id="wa-teks" rows="6"></textarea>
+    <p class="status" role="status"></p>
+    <div class="baris"><button class="btn btn-merah" type="button" id="wa-buka">Buka WhatsApp</button><button class="btn btn-garis" type="button" id="wa-salin">Salin pesan</button><button class="btn btn-teks">Tutup</button></div>
+  </form>
+</dialog>
+<div class="toast" role="status" hidden></div>
+<script src="review.js"></script>
+</body>
+</html>

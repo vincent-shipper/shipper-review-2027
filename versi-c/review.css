@@ -1,0 +1,21 @@
+#review-toggle,#review-box { font: 500 15px/1.45 "Hanken Grotesk",Arial,sans-serif; box-shadow:0 6px 28px #08192838; border:1px solid #c2ced6; border-radius:6px; background:white; color:#1b2b37; }
+#review-toggle { position:fixed; left:16px; bottom:16px; z-index:92; display:flex; align-items:center; gap:10px; min-height:44px; padding:8px 14px; font-weight:650; }
+#review-toggle small { font-size:12px; color:#495d6a; font-weight:400; }
+#review-toggle:hover,#review-toggle[aria-pressed=true] { background:#e6ecf0; }
+#review-toggle svg { width:19px; height:19px; }
+#review-box { padding:24px; width:min(440px,94vw); max-height:90dvh; margin:auto; }
+#review-box::backdrop { background:#0a1928aa; }
+#review-box h2 { font:650 24px/1.2 "Hanken Grotesk",Arial,sans-serif; }
+#review-box label { display:block; margin-top:12px; font-weight:600; }
+#review-box :is(input,textarea,select) { display:block; width:100%; margin-top:4px; min-height:44px; border:1px solid #718594; border-radius:4px; padding:8px; font:400 16px/1.4 "Hanken Grotesk",Arial,sans-serif; background:white; color:#1b2b37; }
+#review-box p { margin:10px 0; color:#495d6a; overflow-wrap:anywhere; }
+#review-box footer { display:flex; justify-content:flex-end; gap:12px; }
+#review-box button { padding:10px 16px; font:600 16px/1.25 "Hanken Grotesk",Arial,sans-serif; min-height:44px; border:0; border-radius:4px; background:#e6ecf0; color:#1b2b37; }
+#review-box button[type=submit] { background:#d92f27; color:white; }
+#review-box button:disabled { opacity:.6; }
+.review-target { outline:3px solid #ff473c!important; outline-offset:-3px; cursor:crosshair!important; }
+@media(max-width:899px){
+ #review-toggle { left:10px; bottom:calc(12px + env(safe-area-inset-bottom)); font-size:13px; padding:7px 10px; }
+ .home #review-toggle { bottom:calc(80px + env(safe-area-inset-bottom)); }
+ #review-toggle small { display:none; }
+}
