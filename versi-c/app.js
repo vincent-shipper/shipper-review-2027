@@ -67,6 +67,10 @@
     lead.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) salah(e.target, ''); });
   }
 
+  /* ---------- kepala transparan di atas perjalanan 3D ---------- */
+  var perjalanan = $('.perjalanan');
+  if (perjalanan) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(perjalanan);
+
   /* ---------- pencari solusi: aturan tetap, bukan AI ---------- */
   var LAYANAN = {
     freight: ['Freight Forwarding', '#layanan-freight'], contract: ['Contract Logistics', 'contract-logistics.html'],
@@ -88,8 +92,7 @@
     var awal = laci.innerHTML, jawab = {};
     var tampil = function (html, k, fokus) {
       laci.innerHTML = html;
-      $('#gambar').src = 'img/' + (k || 'fulfillment') + '.jpg';
-      $('#gambar-nama').textContent = k ? LAYANAN[k][0] : 'Gudang Shipper';
+      window.duniaPilih = k; dispatchEvent(new CustomEvent('dunia', { detail: k }));
       if (!fokus) return;
       $('h2', laci).focus({ preventScroll: true });
       if (laci.getBoundingClientRect().top < 84) $('#kotak').scrollIntoView();

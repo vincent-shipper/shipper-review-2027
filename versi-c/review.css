@@ -19,3 +19,6 @@
  .home #review-toggle { bottom:calc(80px + env(safe-area-inset-bottom)); }
  #review-toggle small { display:none; }
 }
+
+.beranda #review-toggle{left:auto;right:16px;bottom:96px}
+@media(max-width:899px){.beranda #review-toggle{right:10px;bottom:auto;top:84px}}
