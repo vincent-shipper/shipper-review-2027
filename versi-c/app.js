@@ -67,7 +67,7 @@
     lead.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) salah(e.target, ''); });
   }
 
-  /* ---------- kepala transparan di atas perjalanan 3D ---------- */
+  /* ---------- kepala transparan di atas film ---------- */
   var perjalanan = $('.perjalanan');
   if (perjalanan) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(perjalanan);
 
