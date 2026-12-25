@@ -28,16 +28,6 @@
   var file = location.pathname.split('/').pop() || 'index.html';
   $$('#nav a').forEach(function (a) { if (a.getAttribute('href') === file) { a.setAttribute('aria-current', 'page'); var d = a.closest('details'); if (d) $('summary', d).classList.add('sini'); } });
 
-  /* pembanding warna, hapus setelah dipilih */
-  var warna = $('#ganti-warna'), akar = document.documentElement;
-  var labelWarna = function () { warna.textContent = akar.dataset.warna ? 'Coba warna navy' : 'Coba warna hitam'; };
-  warna.addEventListener('click', function () {
-    if (akar.dataset.warna) delete akar.dataset.warna; else akar.dataset.warna = 'hitam';
-    try { sessionStorage.warna = akar.dataset.warna || 'navy'; } catch (e) {}
-    labelWarna();
-  });
-  labelWarna();
-
   /* Kode acak ini menghubungkan chat dengan halaman asal, sesuai PRD 01. */
   var ref = Array.from(crypto.getRandomValues(new Uint8Array(5)), function (n) { return 'ACDEFGHJKLMNPQRTUVWXY34679'[n % 26]; }).join('');
   var wa = $('#wa'), teks = $('#wa-teks'), waStatus = $('.status', wa);
@@ -97,7 +87,7 @@
     }
   };
   var muka = $('.muka-film');
-  if (muka && !window.film.diam) addEventListener('load', function () {
+  if (muka && muka.dataset.film && !window.film.diam) addEventListener('load', function () {
     var v = window.film.buat(muka.dataset.film, $('.muka-latar', muka)), henti = false, tampak = true;
     var atur = function () { if (tampak && !henti) v.play().catch(function () {}); else v.pause(); };
     window.film.tombol(function (h) { henti = h; atur(); });
@@ -108,11 +98,28 @@
   var atasFilm = $('.perjalanan') || muka;
   if (atasFilm) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(atasFilm);
 
+  /* ---------- saring studi kasus; ?industri= dan ?layanan= mengisi pilihan awal ---------- */
+  var saring = $('#saring');
+  if (saring) {
+    var param = new URLSearchParams(location.search), kartu = $$('#daftar-kasus li');
+    var pakai = function () {
+      var n = 0;
+      kartu.forEach(function (li) {
+        li.hidden = !['layanan', 'industri'].every(function (f) { return !saring[f].value || li.dataset[f].split(' ').indexOf(saring[f].value) > -1; });
+        if (!li.hidden) n++;
+      });
+      $('.status', saring).textContent = n ? n + ' cerita' : 'Belum ada cerita untuk gabungan ini. Coba ubah salah satu pilihan.';
+    };
+    ['layanan', 'industri'].forEach(function (f) { if ($('option[value="' + CSS.escape(param.get(f) || '') + '"]', saring[f])) saring[f].value = param.get(f) || ''; });
+    saring.addEventListener('change', pakai);
+    pakai();
+  }
+
   /* ---------- pencari solusi: aturan tetap, bukan AI ---------- */
   var LAYANAN = {
-    freight: ['Freight Forwarding', '#layanan-freight'], contract: ['Contract Logistics', 'contract-logistics.html'],
-    fulfillment: ['Fulfillment', 'fulfillment.html'], enabler: ['E-Commerce Enabler', '#layanan-enabler'],
-    aggregator: ['Agregator Logistik', '#layanan-aggregator'], workshop: ['Bengkel Armada', '#layanan-workshop']
+    freight: ['Freight Forwarding', 'freight-forwarding.html'], contract: ['Contract Logistics', 'contract-logistics.html'],
+    fulfillment: ['Fulfillment', 'fulfillment.html'], enabler: ['E-Commerce Enabler', 'e-commerce-enabler.html'],
+    aggregator: ['Agregator Logistik', 'agregator-logistik.html'], workshop: ['Bengkel Armada', 'bengkel-armada.html']
   };
   var PESANAN = ['Berapa pesanan per bulan?', ['Di bawah 1.000', '1.000 sampai 5.000', 'Di atas 5.000', 'Belum tahu']];
   var MASALAH = {
