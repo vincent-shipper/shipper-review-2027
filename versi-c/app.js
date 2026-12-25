@@ -36,7 +36,8 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('[data-wa]');
     if (!b) return;
-    teks.value = 'Halo Shipper, ' + b.dataset.wa + '\n\nRef ' + ref;
+    var topik = b.dataset.topik || ($('#media') ? 'MEDIA' : ''); /* penanda ini membantu agen WhatsApp memilah pesan media */
+    teks.value = 'Halo Shipper, ' + b.dataset.wa + '\n\nRef ' + ref + (topik ? ' ' + topik : '');
     waStatus.textContent = '';
     wa.showModal();
   });

@@ -6,29 +6,29 @@ Shipper (PT Shippindo Teknologi Logistik) is a logistics company in Jakarta, Ind
 
 ## Services
 
-- [Fulfillment and Warehousing for Brands in Indonesia](https://shipper.id/en/services/fulfillment/): Let Shipper handle storage, pick & pack, and shipping. Ask about fulfillment pricing on WhatsApp or estimate it yourself.
+- [Fulfillment Services and 3PL Warehousing Indonesia](https://shipper.id/en/services/fulfillment/): Let Shipper handle storage, pick & pack, and shipping. Ask about fulfillment pricing on WhatsApp or estimate it yourself.
 - [Contract Logistics in Indonesia](https://shipper.id/en/services/contract-logistics/): Road, sea, and rail transport, domestic freight forwarding, hauling, and project logistics under one contract.
-- [Import and Export Freight Forwarding in Indonesia](https://shipper.id/en/services/freight-forwarding/): Air and sea freight, customs, bonded warehousing, and onward delivery to your warehouse in one service.
-- [E-Commerce Enabler, Aloshop by Shipper](https://shipper.id/en/services/enabler/): Aloshop runs marketplace stores, live shopping, affiliates, and customer chat for brands in Indonesia and Southeast Asia.
-- [Logistics Aggregator: Many Couriers, One Dashboard](https://shipper.id/en/services/logistics-aggregator/): Compare rates, pick couriers automatically, manage COD, and track every shipment from one system or API.
-- [Fleet Workshop: Truck Service and Repair](https://shipper.id/en/services/workshop/): Scheduled service, inspection, engine repair, and spare parts for CDE, CDD, Fuso, tronton, and wingbox trucks.
+- [Freight Forwarder in Indonesia for Import and Export](https://shipper.id/en/services/freight-forwarding/): Air and sea freight, customs, bonded warehousing, and onward delivery to your warehouse in one service.
+- [E-Commerce Enabler in Indonesia | Aloshop by Shipper](https://shipper.id/en/services/enabler/): Aloshop runs marketplace stores, live shopping, affiliates, and customer chat for brands in Indonesia and Southeast Asia.
+- [Logistics and Shipping Aggregator in Indonesia](https://shipper.id/en/services/logistics-aggregator/): Compare rates, pick couriers automatically, manage COD, and track every shipment from one system or API.
+- [Truck Repair and Fleet Workshop in Indonesia](https://shipper.id/en/services/workshop/): Scheduled service, inspection, engine repair, and spare parts for CDE, CDD, Fuso, tronton, and wingbox trucks.
 
 ## Industries
 
-- [FMCG Fulfillment and Distribution in Indonesia](https://shipper.id/en/industries/fmcg/): Manage batches, nationwide distribution, and online sales with Shipper fulfillment and e-commerce enablement.
+- [FMCG Logistics and Distribution in Indonesia](https://shipper.id/en/industries/fmcg/): Manage batches, nationwide distribution, and online sales with Shipper fulfillment and e-commerce enablement.
 - [Cosmetics and Skincare Fulfillment in Indonesia](https://shipper.id/en/industries/beauty/): Batch-level stock, campaign bundles, and skincare and cosmetics delivery across Indonesia.
 - [Fashion and Lifestyle Fulfillment in Indonesia](https://shipper.id/en/industries/fashion-lifestyle/): Manage sizes, colors, returns, and seasonal collections with one inventory for every channel.
-- [Household and Furniture Logistics](https://shipper.id/en/industries/household/): Warehousing and delivery for large, heavy, and fragile goods, from blenders to mattresses.
+- [Furniture and Home Goods Logistics in Indonesia](https://shipper.id/en/industries/household/): Warehousing and delivery for large, heavy, and fragile goods, from blenders to mattresses.
 - [Electronics Fulfillment and Distribution in Indonesia](https://shipper.id/en/industries/electronics/): Serial numbers, warehouse security, and warranty returns for high-value electronics.
-- [Hobby and Sports Goods Logistics](https://shipper.id/en/industries/hobby-sports/): Manage seasonal stock, large items, and mixed products for sports, toy, and stationery brands.
-- [Pharmaceutical and Medical Device Logistics](https://shipper.id/en/industries/pharmaceutical/): Batch and expiry tracking, with controlled-temperature options for medicines, OTC products, and medical devices.
-- [Spare Parts and Automotive Logistics](https://shipper.id/en/industries/automotive/): Spare parts warehousing, distribution, and warranty returns for workshops, stores, and online buyers.
-- [Industrial and Construction Logistics](https://shipper.id/en/industries/industrial-goods/): Warehousing, bonded storage, and pallet, full-truck, and container delivery for industry.
+- [Toy, Hobby, and Sports Goods Logistics](https://shipper.id/en/industries/hobby-sports/): Manage seasonal stock, large items, and mixed products for sports, toy, and stationery brands.
+- [Pharmaceutical Logistics in Indonesia](https://shipper.id/en/industries/pharmaceutical/): Batch and expiry tracking, with controlled-temperature options for medicines, OTC products, and medical devices.
+- [Automotive and Spare Parts Logistics](https://shipper.id/en/industries/automotive/): Spare parts warehousing, distribution, and warranty returns for workshops, stores, and online buyers.
+- [Industrial and Heavy Equipment Logistics](https://shipper.id/en/industries/industrial-goods/): Warehousing, bonded storage, and pallet, full-truck, and container delivery for industry.
 - [Luxury and Premium Goods Logistics](https://shipper.id/en/industries/luxury/): Restricted storage, sealed packaging, and delivery by appointment for premium brands.
 
 ## Company
 
-- [About Shipper](https://shipper.id/en/about-us/): Shipper has built a logistics network for businesses across Indonesia since 2017.
+- [About Shipper, an Indonesian Logistics Company](https://shipper.id/en/about-us/): Shipper has built a logistics network for businesses across Indonesia since 2017.
 - [News and Press Releases](https://shipper.id/en/newsroom/): Shipper press releases, media coverage, and press contacts.
 - [Blog](https://shipper.id/en/blog/): Guides to fulfillment, shipping, and online selling for businesses in Indonesia.
 - [Track Your Parcel and Shipment](https://shipper.id/en/tracking/): Track your Shipper parcel to see its status and history. Enter up to 10 tracking numbers at once.
@@ -78,10 +78,10 @@ Shipper (PT Shippindo Teknologi Logistik) is a logistics company in Jakarta, Ind
 
 ## Bahasa Indonesia
 
-- [Jasa Logistik dan Fulfillment di Indonesia](https://shipper.id/): Pilih masalah logistik Anda dan temukan layanan yang cocok: fulfillment, contract logistics, freight forwarding, agregator kurir, dan e-commerce enabler.
-- [Jasa Fulfillment dan Gudang untuk Brand di Indonesia](https://shipper.id/services/fulfillment/): Serahkan penyimpanan stok, pick & pack, dan pengiriman ke Shipper. Tanya biaya fulfillment langsung lewat WhatsApp atau hitung perkiraannya.
-- [Contract Logistics di Indonesia](https://shipper.id/services/contract-logistics/): Transportasi darat, laut, dan kereta, freight forwarding domestik, hauling, dan logistik proyek dalam satu kontrak.
-- [Freight Forwarding Ekspor dan Impor Indonesia](https://shipper.id/services/freight-forwarding/): Pengiriman udara dan laut, bea cukai, bonded warehouse, dan pengiriman lanjutan ke gudang dalam satu layanan.
-- [E-Commerce Enabler, Aloshop by Shipper](https://shipper.id/services/enabler/): Aloshop mengelola toko marketplace, live shopping, affiliate, dan chat pelanggan untuk brand di Indonesia dan Asia Tenggara.
-- [Agregator Logistik, Banyak Kurir dalam Satu Dashboard](https://shipper.id/services/logistics-aggregator/): Bandingkan tarif, pilih kurir otomatis, kelola COD, dan lacak semua pengiriman dari satu sistem atau API.
-- [Bengkel Armada, Servis dan Perbaikan Truk](https://shipper.id/services/workshop/): Servis berkala, inspeksi, perbaikan mesin, dan suku cadang untuk CDE, CDD, Fuso, tronton, dan wingbox.
+- [Perusahaan Logistik dan Fulfillment di Indonesia](https://shipper.id/): Pilih masalah logistik Anda dan temukan layanan yang cocok: fulfillment, contract logistics, freight forwarding, agregator kurir, dan e-commerce enabler.
+- [Jasa Fulfillment dan Gudang Fulfillment Indonesia](https://shipper.id/services/fulfillment/): Serahkan penyimpanan stok, pick & pack, dan pengiriman ke Shipper. Tanya biaya fulfillment langsung lewat WhatsApp atau hitung perkiraannya.
+- [Contract Logistics dan Jasa Angkutan Barang](https://shipper.id/services/contract-logistics/): Transportasi darat, laut, dan kereta, freight forwarding domestik, hauling, dan logistik proyek dalam satu kontrak.
+- [Jasa Freight Forwarding Ekspor Impor Indonesia](https://shipper.id/services/freight-forwarding/): Pengiriman udara dan laut, bea cukai, bonded warehouse, dan pengiriman lanjutan ke gudang dalam satu layanan.
+- [E-Commerce Enabler Indonesia | Aloshop by Shipper](https://shipper.id/services/enabler/): Aloshop mengelola toko marketplace, live shopping, affiliate, dan chat pelanggan untuk brand di Indonesia dan Asia Tenggara.
+- [Agregator Logistik dan Cek Ongkir Banyak Kurir](https://shipper.id/services/logistics-aggregator/): Bandingkan tarif, pilih kurir otomatis, kelola COD, dan lacak semua pengiriman dari satu sistem atau API.
+- [Bengkel Truk: Servis dan Perbaikan Armada](https://shipper.id/services/workshop/): Servis berkala, inspeksi, perbaikan mesin, dan suku cadang untuk CDE, CDD, Fuso, tronton, dan wingbox.
