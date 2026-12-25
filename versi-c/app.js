@@ -77,7 +77,7 @@
     buat: function (no, el) {
       var v = document.createElement('video');
       v.muted = v.loop = v.playsInline = true; v.preload = 'auto';
-      v.innerHTML = (hp ? '' : '<source src="' + akar + 'film/' + no + '.av1.mp4" type=\'video/mp4; codecs="av01.0.08M.08"\'>') + '<source src="' + akar + 'film/' + no + hp + '.mp4" type="video/mp4">';
+      v.innerHTML = (hp ? '' : '<source src="' + akar + 'film/' + no + '.av1.mp4" type=\'video/mp4; codecs="av01.0.12M.08"\'>') + '<source src="' + akar + 'film/' + no + hp + '.mp4" type="video/mp4">';
       v.addEventListener('playing', function () { v.classList.add('main'); }, { once: true });
       el.appendChild(v);
       return v;
