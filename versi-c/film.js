@@ -14,7 +14,7 @@
     adegan.push({ el: el, no: i, foto: i === 0, video: null });
   }
   var muat = function (a) {
-    if (!a.foto) { a.foto = true; var g = new Image(); g.alt = ''; g.src = 'film/' + a.no + hp + '.webp'; a.el.appendChild(g); }
+    if (!a.foto) { a.foto = true; var g = new Image(); g.alt = ''; g.src = window.film.akar + 'film/' + a.no + hp + '.webp'; a.el.appendChild(g); }
     if (a.video || diam || !siap) return;
     a.video = window.film.buat(a.no, a.el);
   };

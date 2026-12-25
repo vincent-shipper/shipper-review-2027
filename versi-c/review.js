@@ -56,7 +56,7 @@
       path.unshift(node.localName + ':nth-child(' + (Array.from(node.parentNode.children).indexOf(node)+1) + ')');
     }
     const label = section.id || section.querySelector('h1,h2')?.textContent.trim().slice(0,60) || section.localName;
-    const page = location.pathname.split('/').pop() || 'index.html';
+    const page = location.pathname.split('versi-c/').pop() || 'index.html';
     context = {page:'index.html', section:('Versi C / '+page+' / '+label).slice(0,120), element:path.join(' > '), viewport:innerWidth+' × '+innerHeight};
     box.querySelector('#review-context').textContent = page+' · '+label+' · '+el.localName+' · '+context.viewport;
     status.textContent = '';
