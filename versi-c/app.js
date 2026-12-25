@@ -100,20 +100,35 @@
   var atasFilm = $('.perjalanan') || muka;
   if (atasFilm) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(atasFilm);
 
+  /* ---------- kaki: grup tautan terlipat di hp ---------- */
+  var sempit = matchMedia('(max-width:899px)'), lipatKaki = function () {
+    $$('.kaki-isi>details').forEach(function (d) { d.open = !sempit.matches; d.firstElementChild.tabIndex = sempit.matches ? 0 : -1; });
+  };
+  sempit.addEventListener('change', lipatKaki);
+  lipatKaki();
+
   /* ---------- saring studi kasus; ?industri= dan ?layanan= mengisi pilihan awal ---------- */
   var saring = $('#saring');
   if (saring) {
-    var param = new URLSearchParams(location.search), kartu = $$('#daftar-kasus li');
+    var param = new URLSearchParams(location.search), kartu = $$('#daftar-kasus li'), AWAL = 12, semua = false;
+    $('#daftar-kasus').insertAdjacentHTML('afterend', '<button class="btn btn-garis btn-besar lagi" type="button">Tampilkan semua cerita</button>');
+    var lagi = $('.lagi');
     var pakai = function () {
       var n = 0;
       kartu.forEach(function (li) {
         li.hidden = !['layanan', 'industri'].every(function (f) { return !saring[f].value || li.dataset[f].split(' ').indexOf(saring[f].value) > -1; });
-        if (!li.hidden) n++;
+        if (!li.hidden && ++n > AWAL && !semua) li.hidden = true;
       });
-      $('.status', saring).textContent = n ? n + ' dari ' + kartu.length + ' cerita' : 'Belum ada cerita untuk gabungan ini. Coba ubah salah satu pilihan.';
+      lagi.hidden = semua || n <= AWAL;
+      $('.status', saring).textContent = n ? (semua ? n : Math.min(n, AWAL)) + ' dari ' + n + ' cerita' : 'Belum ada cerita untuk gabungan ini. Coba ubah salah satu pilihan.';
     };
     ['layanan', 'industri'].forEach(function (f) { if ($('[value="' + CSS.escape(param.get(f) || '') + '"]', saring)) saring[f].value = param.get(f) || ''; });
-    saring.addEventListener('change', pakai);
+    saring.addEventListener('change', function () { semua = false; pakai(); });
+    lagi.addEventListener('click', function () {
+      var baru = kartu.filter(function (li) { return !li.hidden; })[AWAL - 1];
+      semua = true; pakai();
+      while (baru = baru.nextElementSibling) if (!baru.hidden) { $('a', baru).focus({ preventScroll: true }); break; }
+    });
     pakai();
   }
 
@@ -150,7 +165,7 @@
     };
     var hasil = function () {
       var m = MASALAH[jawab.m], c = LAYANAN[m.c], p = LAYANAN[m.plus];
-      var kata = 'saya butuh bantuan: ' + m.j.toLowerCase() + '. ' + m.k + ': ' + jawab.v.toLowerCase() + '. Rencana mulai: ' + jawab.t.toLowerCase() + '. Boleh bahas ' + c[0] + '?';
+      var kata = 'saya butuh bantuan: ' + m.j.toLowerCase() + '. ' + m.k + ': ' + jawab.v.toLowerCase() + '. Rencana mulai: ' + jawab.t.toLowerCase() + '. Layanan: ' + c[0] + '. Boleh dibahas?';
       return '<div class="hasil"><h2 tabindex="-1"><span class="sr">Layanan yang cocok: </span><span class="hasil-layanan">' + c[0] + '</span></h2><p class="ket">' + m.w + '</p><dl><div><dt>Sering digabung dengan</dt><dd><a href="' + p[1] + '">' + p[0] + '</a></dd></div><div><dt>Siapkan sebelum chat</dt><dd><ul>' +
         m.s.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></dd></div></dl><div class="baris"><button class="btn btn-merah" type="button" data-wa="' + esc(kata) + '">Lanjut ke WhatsApp</button><a class="btn btn-garis" href="' + (m.a ? m.a[1] : c[1]) + '">' + (m.a ? m.a[0] : 'Pelajari layanan') + '</a></div></div>' +
         '<div class="laci-kaki baris"><button class="btn btn-teks" type="button" data-ulang>Pilih masalah lain</button><span class="kecil">Saran ini memakai aturan sederhana. Tim Sales akan memastikan kecocokannya.</span></div>';
@@ -272,7 +287,7 @@
       var kanal = $$('[name=kanal]:checked', jual), t = TUGAS[jual.tugas.value], nama = kanal.map(function (k) { return k.parentNode.textContent.trim(); });
       var toko = kanal.length ? '<ul class="jual-kanal">' + kanal.map(function (k, i) { return '<li><img src="' + $('img', k.parentNode).getAttribute('src') + '" width="24" height="24" alt="">' + nama[i] + '</li>'; }).join('') + '</ul>' : '<p>Belum ada channel. Tim kami bisa membantu membukanya.</p>';
       $('#jual-hasil').innerHTML = '<h3>' + t[0] + '<span class="angka">' + t[2] + ' ' + t[3] + '</span></h3><ol class="langkah"><li><b>Toko Anda</b>' + toko + '</li><li><b>Tim Aloshop</b><ul>' + t[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></li><li><b>Gudang Shipper</b><p>Pesanan dari semua channel diambil, dikemas, dan diserahkan ke kurir.</p></li></ol>';
-      $('#jual-wa').dataset.wa = 'saya ingin dibantu soal ' + t[0].toLowerCase() + (nama.length ? ' di ' + nama.join(', ') : ' dan belum punya channel online') + '.';
+      $('#jual-wa').dataset.wa = 'saya ingin dibantu soal ' + t[0].toLowerCase() + (nama.length ? ' di ' + nama.join(', ').replace(/, (?=[^,]*$)/, ' dan ') : ' dan belum punya channel online') + '.';
     };
     jual.addEventListener('change', susunTim); susunTim();
   }

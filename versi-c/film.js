@@ -31,6 +31,8 @@
   };
   var gambar = function () {
     var n = Math.min(6, Math.floor(s)), k = n < 6 ? jepit((s - n - .5) * 2) : 0, e = pilih === null && !pilihK ? 0 : pilihK * jepit((s - 5.6) / .4);
+    // teks memudar sebelum menyentuh menu di atas atau garis tahap di bawah
+    bab.forEach(function (x, i) { if (i < 6) x.firstElementChild.firstElementChild.style.opacity = tenang.matches ? '' : (jepit(1 - (s - i - .55) / .2) * (i ? jepit((s - i + .32) / .22) : 1)).toFixed(3); });
     adegan.forEach(function (a) {
       var i = a.no, buka = i === n ? 1 : i === n + 1 && i < 7 ? k : 0, atas = i === terakhir && e > 0;
       if (atas) buka = e;

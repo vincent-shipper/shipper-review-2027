@@ -100,20 +100,35 @@
   var atasFilm = $('.perjalanan') || muka;
   if (atasFilm) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(atasFilm);
 
+  /* ---------- kaki: grup tautan terlipat di hp ---------- */
+  var sempit = matchMedia('(max-width:899px)'), lipatKaki = function () {
+    $$('.kaki-isi>details').forEach(function (d) { d.open = !sempit.matches; d.firstElementChild.tabIndex = sempit.matches ? 0 : -1; });
+  };
+  sempit.addEventListener('change', lipatKaki);
+  lipatKaki();
+
   /* ---------- saring studi kasus; ?industri= dan ?layanan= mengisi pilihan awal ---------- */
   var saring = $('#saring');
   if (saring) {
-    var param = new URLSearchParams(location.search), kartu = $$('#daftar-kasus li');
+    var param = new URLSearchParams(location.search), kartu = $$('#daftar-kasus li'), AWAL = 12, semua = false;
+    $('#daftar-kasus').insertAdjacentHTML('afterend', '<button class="btn btn-garis btn-besar lagi" type="button">Show all stories</button>');
+    var lagi = $('.lagi');
     var pakai = function () {
       var n = 0;
       kartu.forEach(function (li) {
         li.hidden = !['layanan', 'industri'].every(function (f) { return !saring[f].value || li.dataset[f].split(' ').indexOf(saring[f].value) > -1; });
-        if (!li.hidden) n++;
+        if (!li.hidden && ++n > AWAL && !semua) li.hidden = true;
       });
-      $('.status', saring).textContent = n ? n + ' of ' + kartu.length + ' stories' : 'No stories match this combination yet. Try changing one of the filters.';
+      lagi.hidden = semua || n <= AWAL;
+      $('.status', saring).textContent = n ? (semua ? n : Math.min(n, AWAL)) + ' of ' + n + ' stories' : 'No stories match this combination yet. Try changing one of the filters.';
     };
     ['layanan', 'industri'].forEach(function (f) { if ($('[value="' + CSS.escape(param.get(f) || '') + '"]', saring)) saring[f].value = param.get(f) || ''; });
-    saring.addEventListener('change', pakai);
+    saring.addEventListener('change', function () { semua = false; pakai(); });
+    lagi.addEventListener('click', function () {
+      var baru = kartu.filter(function (li) { return !li.hidden; })[AWAL - 1];
+      semua = true; pakai();
+      while (baru = baru.nextElementSibling) if (!baru.hidden) { $('a', baru).focus({ preventScroll: true }); break; }
+    });
     pakai();
   }
 
@@ -130,7 +145,7 @@
     channel: { j: 'Selling on more channels', c: 'enabler', plus: 'fulfillment', k: 'Orders per month', u: PESANAN, w: 'The Aloshop team runs your store, live shopping, and affiliates. Orders can go straight to the Shipper warehouse.', s: ['Channels already active', 'Product categories and count', 'Sales target'] },
     distribusi: { j: 'Moving stock between cities or to stores', c: 'contract', plus: 'fulfillment', k: 'Shipping frequency', u: ['How often do you ship?', ['A few times a month', 'Every week', 'Every day', 'Not sure yet']], w: 'Truck, rail, and sea are combined to suit the route. Stock can stop at a warehouse before going on to stores or distributors.', s: ['Pickup points and destinations', 'Type and volume of goods', 'Delivery schedule'] },
     berat: { j: 'Moving heavy or project cargo', c: 'contract', plus: 'freight', k: 'Cargo weight', u: ['Roughly how heavy is it?', ['Under 20 tonnes', '20 to 500 tonnes', 'Over 500 tonnes', 'Not sure yet']], w: 'The team designs the route, handles permits, and picks the fleet for heavy equipment, commodities, or project materials.', s: ['Cargo weight and dimensions', 'Road or port access', 'Schedule at the project site'] },
-    impor: { j: 'Handling export or import', c: 'freight', plus: 'contract', k: 'Cargo per shipment', u: ['How much cargo per shipment?', ['Less than one container', '1 to 10 containers', 'More than 10 containers', 'Not sure yet']], w: 'One team handles international shipping, customs, bonded warehousing, and onward domestic delivery.', s: ['Origin or destination country', 'Type of goods and documents', 'Volume per shipment'] },
+    impor: { j: 'Handling imports or exports', c: 'freight', plus: 'contract', k: 'Cargo per shipment', u: ['How much cargo per shipment?', ['Less than one container', '1 to 10 containers', 'More than 10 containers', 'Not sure yet']], w: 'One team handles international shipping, customs, bonded warehousing, and onward domestic delivery.', s: ['Origin or destination country', 'Type of goods and documents', 'Volume per shipment'] },
     armada: { j: 'Fleet maintenance', c: 'workshop', plus: 'contract', k: 'Number of vehicles', u: ['How many vehicles do you have?', ['1 to 10', '11 to 50', 'More than 50', 'Not sure yet']], w: 'The Fleet Workshop handles routine service, repairs, and spare parts, from one vehicle to dozens.', s: ['Vehicle types and count', 'Fleet location', 'Last service date'] }
   };
   var laci = $('#laci');
@@ -150,7 +165,7 @@
     };
     var hasil = function () {
       var m = MASALAH[jawab.m], c = LAYANAN[m.c], p = LAYANAN[m.plus];
-      var kata = 'I need help with: ' + m.j.toLowerCase() + '. ' + m.k + ': ' + jawab.v.toLowerCase() + '. Planned start: ' + jawab.t.toLowerCase() + '. Can we discuss ' + c[0] + '?';
+      var kata = 'I need help with: ' + m.j.toLowerCase() + '. ' + m.k + ': ' + jawab.v.toLowerCase() + '. Planned start: ' + jawab.t.toLowerCase() + '. Service: ' + c[0] + '. Can we discuss it?';
       return '<div class="hasil"><h2 tabindex="-1"><span class="sr">Recommended service: </span><span class="hasil-layanan">' + c[0] + '</span></h2><p class="ket">' + m.w + '</p><dl><div><dt>Often combined with</dt><dd><a href="' + p[1] + '">' + p[0] + '</a></dd></div><div><dt>Have ready before you chat</dt><dd><ul>' +
         m.s.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ul></dd></div></dl><div class="baris"><button class="btn btn-merah" type="button" data-wa="' + esc(kata) + '">Continue to WhatsApp</button><a class="btn btn-garis" href="' + (m.a ? m.a[1] : c[1]) + '">' + (m.a ? m.a[0] : 'About this service') + '</a></div></div>' +
         '<div class="laci-kaki baris"><button class="btn btn-teks" type="button" data-ulang>Choose another problem</button><span class="kecil">This suggestion follows simple rules. Our sales team will confirm the fit.</span></div>';
@@ -253,7 +268,7 @@
       var km = Math.round(12742 * Math.asin(Math.sqrt(h)) / 10) * 10;
       var dekat = ['Sumatra', 'Java', 'Bali'], jalur = a === b ? 'city' : p[2] === q[2] ? 'road' : dekat.indexOf(p[2]) > -1 && dekat.indexOf(q[2]) > -1 ? 'road and ferry' : 'road and sea';
       $('#rute-hasil').innerHTML = '<h3>' + (a === b ? 'Within ' + a : a + ' to ' + b + '<span class="angka">about ' + angka(km) + ' km</span>') + '</h3><ol class="langkah">' + LANGKAH[arah][jenis].map(function (t) { return '<li>' + t.replace('{a}', a).replace('{b}', b).replace('{j}', jalur) + '</li>'; }).join('') + '</ol><p class="kecil">' + (a === b ? '' : 'Straight-line distance. ') + (luar ? 'Country not on the list? Ask our team.' : 'The Shipper team confirms schedules and route availability.') + '</p>';
-      $('#rute-wa').dataset.wa = 'I would like to ' + { dn: 'ship ', impor: 'import ', ekspor: 'export ' }[arah] + { paket: 'parcels', stok: 'stock or merchandise', berat: 'heavy cargo' }[jenis] + (a === b ? ' within ' + a : ' from ' + a + ' to ' + b) + '. Can you help?';
+      $('#rute-wa').dataset.wa = 'I’d like to ' + { dn: 'ship ', impor: 'import ', ekspor: 'export ' }[arah] + { paket: 'parcels', stok: 'stock or merchandise', berat: 'heavy cargo' }[jenis] + (a === b ? ' within ' + a : ' from ' + a + ' to ' + b) + '. Can you help?';
     };
     rute.addEventListener('change', hitungRute); hitungRute();
     new ResizeObserver(function () { kamera(arahLama !== 'dn', true); }).observe(peta);
@@ -263,7 +278,7 @@
   var jual = $('#jual-form');
   if (jual) {
     var TUGAS = {
-      toko: ['Store management', ['Catalogue, prices, and promos are kept up to date', 'Customer service answers buyer chats', 'Store health is monitored'], 'One team', 'for every channel'],
+      toko: ['Store management', ['Catalog, prices, and promos are kept up to date', 'Customer service answers buyer chats', 'Store health is monitored'], 'One team', 'for every channel'],
       live: ['Live shopping', ['Hosts and studio are prepared', 'Scripts and hero products are chosen', 'Results are reported for each session'], '1,000+', 'live sessions a month from 30+ studios'],
       affiliate: ['Affiliates', ['Creators are matched to the product', 'Samples ship from the warehouse', 'Commissions and sales are tracked'], '1,000+', 'curated creators'],
       iklan: ['Ads', ['Budget is split by channel', 'Ad creatives are made and tested', 'Cost per order is compared'], 'Daily', 'ad adjustments on each channel']
@@ -272,7 +287,7 @@
       var kanal = $$('[name=kanal]:checked', jual), t = TUGAS[jual.tugas.value], nama = kanal.map(function (k) { return k.parentNode.textContent.trim(); });
       var toko = kanal.length ? '<ul class="jual-kanal">' + kanal.map(function (k, i) { return '<li><img src="' + $('img', k.parentNode).getAttribute('src') + '" width="24" height="24" alt="">' + nama[i] + '</li>'; }).join('') + '</ul>' : '<p>No channel yet. Our team can help you open one.</p>';
       $('#jual-hasil').innerHTML = '<h3>' + t[0] + '<span class="angka">' + t[2] + ' ' + t[3] + '</span></h3><ol class="langkah"><li><b>Your store</b>' + toko + '</li><li><b>Aloshop team</b><ul>' + t[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul></li><li><b>Shipper warehouse</b><p>Orders from every channel are picked, packed, and handed to couriers.</p></li></ol>';
-      $('#jual-wa').dataset.wa = 'I would like help with ' + t[0].toLowerCase() + (nama.length ? ' on ' + nama.join(', ') : ' and do not have an online channel yet') + '.';
+      $('#jual-wa').dataset.wa = 'I’d like help with ' + t[0].toLowerCase() + (nama.length ? ' on ' + nama.join(', ').replace(/, (?=[^,]*$)/, ' and ') : ' and do not have an online channel yet') + '.';
     };
     jual.addEventListener('change', susunTim); susunTim();
   }
@@ -299,7 +314,7 @@
       $('#b-geser').setAttribute('aria-valuetext', angka(n) + ' orders per month');
       $$('#b-susun i').forEach(function (el, i) { el.style.flexGrow = r[BAGIAN[i][1]] / r.total; });
       $('#b-isi').innerHTML = BAGIAN.map(function (b) { return '<div><dt>' + esc(b[0]) + '</dt><dd>' + rp(r[b[1]] / n) + '</dd></div>'; }).join('') + '<div><dt>Total per month</dt><dd>' + rp(r.total) + '</dd></div>';
-      $('#b-wa').dataset.wa = 'I would like to know the fulfillment cost for about ' + angka(n) + ' orders per month, item size: ' + UKURAN[u].n.toLowerCase() + '.';
+      $('#b-wa').dataset.wa = 'I’d like to know the fulfillment cost for about ' + angka(n) + ' orders per month, item size: ' + UKURAN[u].n.toLowerCase() + '.';
     };
     biaya.addEventListener('input', geser); geser();
   }
@@ -328,7 +343,7 @@
       $('#r-sendiri').textContent = rp(sendiri); $('#baris-sendiri').hidden = !sendiri;
       $('#r-banding').textContent = !sendiri ? 'Have your own warehouse? Enter its costs to compare.' : Math.abs(beda) < sendiri * .05 ? 'With these numbers, the costs are about the same. Compare stock accuracy and peak capacity too.'
         : beda > 0 ? 'With these numbers, fulfillment is lower by ' + rp(beda) + ' per month.' : 'With these numbers, your own warehouse is lower by ' + rp(-beda) + ' per month. Fulfillment may not be worth it on cost alone yet.';
-      $('#kalk-wa').dataset.wa = 'I would like to know the fulfillment cost. About ' + angka(x.pesanan) + ' orders per month, ' + angka(x.isi) + ' items per order, average stock ' + angka(x.stok) + ' units, size: ' + UKURAN[x.ukuran].n.toLowerCase() + '.';
+      $('#kalk-wa').dataset.wa = 'I’d like to know the fulfillment cost. About ' + angka(x.pesanan) + ' orders per month, ' + angka(x.isi) + ' items per order, average stock ' + angka(x.stok) + ' units, size: ' + UKURAN[x.ukuran].n.toLowerCase() + '.';
     };
     kalk.addEventListener('input', jalan); kalk.addEventListener('submit', function (e) { e.preventDefault(); }); jalan();
   }
