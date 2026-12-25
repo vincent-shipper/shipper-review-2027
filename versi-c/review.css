@@ -20,5 +20,5 @@
  #review-toggle small { display:none; }
 }
 
-.beranda #review-toggle{left:auto;right:16px;bottom:96px}
-@media(max-width:899px){.beranda #review-toggle{right:10px;bottom:auto;top:84px}}
+:is(.beranda,.film) #review-toggle{left:auto;right:16px;bottom:96px}
+@media(max-width:899px){:is(.beranda,.film) #review-toggle{right:10px;bottom:auto;top:84px}}

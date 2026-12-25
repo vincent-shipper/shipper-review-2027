@@ -10,6 +10,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='22 10 41 41'%3E%3Cpath fill='%23E5352D' d='M24 39l8-18h7l-8 18zM35 39l8-18h7l-8 18zM46 39l8-18h7l-8 18z'/%3E%3C/svg%3E">
 <link rel="preload" href="hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>/* pembanding warna, hapus setelah dipilih */(function(){try{var w=new URLSearchParams(location.search).get('warna');if(w)sessionStorage.warna=w;if(sessionStorage.warna==='hitam')document.documentElement.dataset.warna='hitam'}catch(e){}})()</script>
 <script src="app.js" defer></script>
 <link rel="stylesheet" href="review.css">
 </head>
@@ -19,30 +20,23 @@
   <div class="wrap bar">
     <a class="logo" href="index.html" aria-label="Shipper, ke beranda"><img src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/logo-shipper.png?ssl=1" width="130" height="44" alt=""></a>
     <nav id="nav" aria-label="Utama">
-      <details name="nav"><summary>Masalah Anda</summary>
-        <div class="drop"><ul class="drop-masalah">
-          <li><a href="index.html?masalah=ongkir#kotak">Turunkan biaya pengiriman</a></li>
-          <li><a href="index.html?masalah=gudang#kotak">Serahkan urusan gudang</a></li>
-          <li><a href="index.html?masalah=channel#kotak">Jualan di lebih banyak channel</a></li>
-          <li><a href="index.html?masalah=distribusi#kotak">Perluas distribusi antarkota</a></li>
-          <li><a href="index.html?masalah=berat#kotak">Angkut muatan berat</a></li>
-          <li><a href="index.html?masalah=impor#kotak">Urus ekspor dan impor</a></li>
-          <li><a href="index.html?masalah=armada#kotak">Rawat armada</a></li>
-        </ul></div>
-      </details>
       <details name="nav"><summary>Layanan</summary>
-        <div class="drop"><ul class="drop-layanan">
-          <li><a href="fulfillment.html">Fulfillment</a></li>
-          <li><a href="contract-logistics.html">Contract Logistics</a></li>
-          <li><a href="index.html#layanan-freight">Freight Forwarding</a></li>
-          <li><a href="index.html#layanan-enabler">E-Commerce Enabler</a></li>
-          <li><a href="index.html#layanan-aggregator">Agregator Logistik</a></li>
-          <li><a href="index.html#layanan-workshop">Bengkel Armada</a></li>
+        <div class="drop drop-layanan"><ul>
+          <li><a href="fulfillment.html"><span><b>Fulfillment</b>Simpan, kemas, dan serahkan ke kurir</span></a></li><li><a href="contract-logistics.html"><span><b>Contract Logistics</b>Truk, kereta, kapal, dan proyek</span></a></li><li><a href="freight-forwarding.html"><span><b>Freight Forwarding</b>Ekspor, impor, dan bea cukai</span></a></li><li><a href="e-commerce-enabler.html"><span><b>E-Commerce Enabler</b>Kelola toko dan live shopping</span></a></li><li><a href="agregator-logistik.html"><span><b>Agregator Logistik</b>Banyak kurir dalam satu platform</span></a></li><li><a href="bengkel-armada.html"><span><b>Bengkel Armada</b>Servis dan suku cadang kendaraan</span></a></li>
+        </ul><a class="drop-kaki" href="index.html#kotak">Belum yakin? Jawab tiga pertanyaan</a></div>
+      </details>
+      <details name="nav"><summary>Industri</summary>
+        <div class="drop drop-industri"><ul>
+          <li><a href="industri-fmcg.html">FMCG</a></li><li><a href="industri-kecantikan.html">Kecantikan</a></li><li><a href="industri-fashion.html">Fashion &amp; Lifestyle</a></li><li><a href="industri-rumah-tangga.html">Alat Rumah Tangga</a></li><li><a href="industri-elektronik.html">Elektronik</a></li><li><a href="industri-hobi-olahraga.html">Hobi &amp; Olahraga</a></li><li><a href="industri-farmasi.html">Farmasi</a></li><li><a href="industri-otomotif.html">Otomotif</a></li><li><a href="industri-barang-industri.html">Barang Industri</a></li><li><a href="industri-barang-mewah.html">Barang Mewah</a></li>
         </ul></div>
       </details>
-      <a href="industri-fmcg.html">Industri FMCG</a>
-      <a href="kalkulator.html">Kalkulator</a>
-      <a href="panduan-biaya-fulfillment.html">Panduan biaya</a>
+      <a href="studi-kasus.html">Studi Kasus</a>
+      <details name="nav"><summary>Lainnya</summary>
+        <div class="drop drop-lain"><ul>
+          <li><a href="lacak.html">Lacak Pengiriman</a></li><li><a href="kalkulator.html">Kalkulator Biaya</a></li><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="berita.html">Berita</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://faq.shipper.id/">Pusat Bantuan</a></li><li><a href="whistleblowing.html">Whistleblowing</a></li>
+        </ul></div>
+      </details>
+      <a href="english.html" lang="en" aria-label="English version">EN</a>
     </nav>
     <a class="btn btn-garis" href="lacak.html">Lacak</a>
     <button class="btn btn-merah" type="button" data-wa="saya ingin tahu biaya fulfillment.">WhatsApp</button>
@@ -75,10 +69,10 @@
   </div>
   <div class="biaya-hasil">
     <p>Perkiraan biaya per pesanan</p>
-    <p class="besar-angka" id="b-rp" aria-live="polite">Rp6.640</p>
+    <p class="besar-angka" id="b-rp" aria-live="polite">Rp8.030</p>
     <div class="susun" id="b-susun" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     <dl class="susun-isi angka" id="b-isi"></dl>
-    <p class="kecil">Tarif contoh, bukan penawaran Shipper. Belum termasuk ongkir.</p>
+    <p class="kecil">Tarif contoh untuk dua barang per pesanan, bukan penawaran Shipper. Belum termasuk ongkir.</p>
   </div>
 </div>
 </div></section>
@@ -111,9 +105,11 @@
   <div class="wrap kaki-isi">
     <div><img src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/logo-shipper.png?ssl=1" width="130" height="44" alt="Shipper" loading="lazy">
       <p>Jl. Ir. H. Juanda 3 No.17-19B, Gambir, Jakarta Pusat 10120</p></div>
-    <ul><li><a href="fulfillment.html">Fulfillment</a></li><li><a href="contract-logistics.html">Contract Logistics</a></li><li><a href="industri-fmcg.html">Industri FMCG</a></li></ul>
-    <ul><li><a href="kalkulator.html">Kalkulator biaya</a></li><li><a href="panduan-biaya-fulfillment.html">Panduan biaya fulfillment</a></li><li><a href="lacak.html">Lacak pengiriman</a></li></ul>
-    <p class="catatan">Prototipe desain Versi C, bukan situs resmi. Formulir, WhatsApp, tarif, dan pelacakan memakai data contoh. <a href="https://vincent-shipper.github.io/shipper-review-2027/">Bandingkan dengan Versi A</a></p>
+    <div><h2>Layanan</h2><ul><li><a href="fulfillment.html">Fulfillment</a></li><li><a href="contract-logistics.html">Contract Logistics</a></li><li><a href="freight-forwarding.html">Freight Forwarding</a></li><li><a href="e-commerce-enabler.html">E-Commerce Enabler</a></li><li><a href="agregator-logistik.html">Agregator Logistik</a></li><li><a href="bengkel-armada.html">Bengkel Armada</a></li></ul></div>
+    <div><h2>Industri</h2><ul><li><a href="industri-fmcg.html">FMCG</a></li><li><a href="industri-kecantikan.html">Kecantikan</a></li><li><a href="industri-fashion.html">Fashion &amp; Lifestyle</a></li><li><a href="industri-rumah-tangga.html">Alat Rumah Tangga</a></li><li><a href="industri-elektronik.html">Elektronik</a></li><li><a href="industri-hobi-olahraga.html">Hobi &amp; Olahraga</a></li><li><a href="industri-farmasi.html">Farmasi</a></li><li><a href="industri-otomotif.html">Otomotif</a></li><li><a href="industri-barang-industri.html">Barang Industri</a></li><li><a href="industri-barang-mewah.html">Barang Mewah</a></li></ul></div>
+    <div><h2>Lainnya</h2><ul><li><a href="studi-kasus.html">Studi Kasus</a></li><li><a href="lacak.html">Lacak Pengiriman</a></li><li><a href="kalkulator.html">Kalkulator Biaya</a></li><li><a href="panduan-biaya-fulfillment.html">Panduan Biaya Fulfillment</a></li><li><a href="tentang-kami.html">Tentang Kami</a></li><li><a href="berita.html">Berita</a></li><li><a href="blog.html">Blog</a></li><li><a href="https://faq.shipper.id/">Pusat Bantuan</a></li><li><a href="whistleblowing.html">Whistleblowing</a></li></ul></div>
+    <div><h2>Ikuti kami</h2><ul><li><a href="https://www.linkedin.com/company/shipper-indonesia/">LinkedIn</a></li><li><a href="https://www.instagram.com/shipper.id/">Instagram</a></li><li><a href="https://www.youtube.com/@shipperindonesia">YouTube</a></li><li><a href="https://facebook.com/shipperid">Facebook</a></li><li><a href="https://x.com/shipperid">X</a></li></ul></div>
+    <p class="catatan">Prototipe desain Versi C, bukan situs resmi. Formulir, WhatsApp, tarif, dan pelacakan memakai data contoh. <a href="https://vincent-shipper.github.io/shipper-review-2027/">Bandingkan dengan Versi A</a> · <a href="sistem-desain.html">Sistem desain</a> · <button type="button" id="ganti-warna">Coba warna hitam</button></p>
   </div>
 </footer>
 <dialog id="wa" aria-labelledby="wa-judul">

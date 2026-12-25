@@ -26,7 +26,17 @@
   });
   document.addEventListener('click', function (e) { if (!nav.contains(e.target) && e.target !== burger || e.target.closest('#nav a')) tutupMenu(); });
   var file = location.pathname.split('/').pop() || 'index.html';
-  $$('#nav a').forEach(function (a) { if (a.getAttribute('href') === file) a.setAttribute('aria-current', 'page'); });
+  $$('#nav a').forEach(function (a) { if (a.getAttribute('href') === file) { a.setAttribute('aria-current', 'page'); var d = a.closest('details'); if (d) $('summary', d).classList.add('sini'); } });
+
+  /* pembanding warna, hapus setelah dipilih */
+  var warna = $('#ganti-warna'), akar = document.documentElement;
+  var labelWarna = function () { warna.textContent = akar.dataset.warna ? 'Coba warna navy' : 'Coba warna hitam'; };
+  warna.addEventListener('click', function () {
+    if (akar.dataset.warna) delete akar.dataset.warna; else akar.dataset.warna = 'hitam';
+    try { sessionStorage.warna = akar.dataset.warna || 'navy'; } catch (e) {}
+    labelWarna();
+  });
+  labelWarna();
 
   /* Kode acak ini menghubungkan chat dengan halaman asal, sesuai PRD 01. */
   var ref = Array.from(crypto.getRandomValues(new Uint8Array(5)), function (n) { return 'ACDEFGHJKLMNPQRTUVWXY34679'[n % 26]; }).join('');
@@ -154,11 +164,6 @@
     });
     var minta = new URLSearchParams(location.search).get('masalah');
     if (Object.prototype.hasOwnProperty.call(MASALAH, minta)) { jawab.m = minta; gambarUlang(false); }
-    $$('#nav [href*="masalah="]').forEach(function (a) {
-      a.addEventListener('click', function (e) {
-        e.preventDefault(); jawab = { m: a.search.split('=')[1] }; gambarUlang(true); $('#kotak').scrollIntoView({ behavior: tenang ? 'auto' : 'smooth' });
-      });
-    });
   }
 
   /* ---------- tab, boleh bersarang ---------- */
@@ -281,8 +286,8 @@
   if (biaya) {
     var BAGIAN = [['Pick & pack', 'ambil'], ['Kemasan', 'kemas'], ['Terima barang', 'terima'], ['Simpan', 'simpan']];
     var geser = function () {
-      var n = +$('#b-geser').value, u = $('[name=b-ukuran]:checked', biaya).value, r = hitung({ pesanan: n, isi: 1, stok: n * 2, ukuran: u }, TARIF);
-      $('#b-n').textContent = angka(n); $('#b-rp').textContent = rp(r.per); $('#b-link').href = 'kalkulator.html?pesanan=' + n;
+      var n = +$('#b-geser').value, u = $('[name=b-ukuran]:checked', biaya).value, r = hitung({ pesanan: n, isi: 2, stok: n * 4, ukuran: u }, TARIF);
+      $('#b-n').textContent = angka(n); $('#b-rp').textContent = rp(r.per); $('#b-link').href = 'kalkulator.html?pesanan=' + n + '&ukuran=' + u;
       $('#b-geser').setAttribute('aria-valuetext', angka(n) + ' pesanan per bulan');
       $$('#b-susun i').forEach(function (el, i) { el.style.flexGrow = r[BAGIAN[i][1]] / r.total; });
       $('#b-isi').innerHTML = BAGIAN.map(function (b) { return '<div><dt>' + esc(b[0]) + '</dt><dd>' + rp(r[b[1]] / n) + '</dd></div>'; }).join('') + '<div><dt>Total per bulan</dt><dd>' + rp(r.total) + '</dd></div>';
@@ -293,8 +298,9 @@
   var kalk = $('#kalk');
   if (kalk) {
     var f = kalk.elements;
-    var dari = +new URLSearchParams(location.search).get('pesanan');
-    if (dari > 0) f.pesanan.value = Math.min(dari, 100000);
+    var bawa = new URLSearchParams(location.search), dari = +bawa.get('pesanan');
+    if (dari > 0) { f.pesanan.value = Math.min(dari, 100000); f.stok.value = f.pesanan.value * 4; }
+    if (Object.prototype.hasOwnProperty.call(UKURAN, bawa.get('ukuran'))) f.ukuran.value = bawa.get('ukuran');
     f.geser.value = f.pesanan.value;
     Object.keys(TARIF).forEach(function (k) { f['t-' + k].value = TARIF[k]; });
     var jalan = function (e) {
