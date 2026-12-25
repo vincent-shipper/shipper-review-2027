@@ -4,6 +4,44 @@
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
   var rp = function (n) { return 'Rp' + Math.round(n).toLocaleString('en-US'); };
   var angka = function (n) { return Number(n).toLocaleString('en-US'); };
+  /* kolom angka: pemisah ribuan saat mengetik, selain angka ditolak. Baca nilainya dengan nilai(el). */
+  var DES = (1.1).toLocaleString('en-US').charAt(1);
+  var nilai = function (el) { return +el.value.replace(DES === ',' ? /\./g : /,/g, '').replace(DES, '.'); };
+  function kolomAngka(el) {
+    var desimal = el.inputMode === 'decimal', d = el.dataset, lama;
+    var bersih = function (s) { var ada = !desimal; return s.replace(/[^\d.,]/g, '').replace(/[.,]/g, function (c) { if (c !== DES || ada) return ''; ada = true; return c; }); };
+    var rapi = function (s) { var b = s.split(DES); return (b[0] || b.length > 1 ? angka(b[0].slice(0, 12) || 0) : '') + (b.length > 1 ? DES + b[1].slice(0, 1) : ''); };
+    var periksa = function () { el.setCustomValidity(el.value === '' || nilai(el) < +d.min || d.max && nilai(el) > +d.max ? 'x' : ''); };
+    var tulis = function (s, kiri) {
+      el.value = lama = rapi(s);
+      if (s.charAt(0) === DES) kiri++; // ",5" menjadi "0,5"
+      for (var i = 0, n = 0; i < el.value.length && n < kiri; i++) if (/\d/.test(el.value[i]) || el.value[i] === DES) n++;
+      if (document.activeElement === el) el.setSelectionRange(i, i);
+      periksa();
+    };
+    el.isi = function (n) { el.value = lama = angka(n); periksa(); };
+    el.addEventListener('input', function (e) {
+      var p = el.selectionStart, v = el.value;
+      if (desimal && (e.data === '.' || e.data === ',')) v = v.slice(0, p - 1) + (bersih(lama).indexOf(DES) < 0 ? DES : '') + v.slice(p);
+      var kiri = bersih(v.slice(0, p)).length, s = bersih(v);
+      // menghapus pemisah berarti menghapus angka di sebelahnya
+      if (s === bersih(lama) && v.length < lama.length) {
+        if (e.inputType === 'deleteContentBackward' && kiri) { s = s.slice(0, kiri - 1) + s.slice(kiri); kiri--; }
+        if (e.inputType === 'deleteContentForward') s = s.slice(0, kiri) + s.slice(kiri + 1);
+      }
+      tulis(s, kiri);
+    });
+    el.addEventListener('paste', function (e) {
+      e.preventDefault();
+      // "Rp 2.000.000,50" atau "2,000,000.50": satu atau dua angka di belakang tanda terakhir adalah desimal
+      var m = /^(.*?)(?:[.,](\d{1,2}))?$/.exec(e.clipboardData.getData('text').replace(/[^\d.,]/g, '')), a = el.selectionStart, z = el.selectionEnd;
+      var kiri = bersih(el.value.slice(0, a)) + m[1].replace(/\D/g, '') + (desimal && m[2] ? DES + m[2] : '');
+      tulis(bersih(kiri + el.value.slice(z)), kiri.length);
+      el.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    el.isi(el.value);
+  }
+  $$('[data-angka]').forEach(kolomAngka);
   var tenang = matchMedia('(prefers-reduced-motion:reduce)').matches;
 
   var akar = document.documentElement.lang === 'en' ? '../' : ''; // halaman Inggris ada di folder en/
@@ -339,24 +377,24 @@
   if (kalk) {
     var f = kalk.elements;
     var bawa = new URLSearchParams(location.search), dari = +bawa.get('pesanan');
-    if (dari > 0) { f.pesanan.value = Math.min(dari, 100000); f.stok.value = f.pesanan.value * 4; }
+    if (dari > 0) { dari = Math.round(Math.min(dari, 100000)); f.pesanan.isi(dari); f.stok.isi(dari * 4); }
     if (Object.prototype.hasOwnProperty.call(UKURAN, bawa.get('ukuran'))) f.ukuran.value = bawa.get('ukuran');
-    f.geser.value = f.pesanan.value;
-    Object.keys(TARIF).forEach(function (k) { f['t-' + k].value = TARIF[k]; });
+    f.geser.value = nilai(f.pesanan);
+    Object.keys(TARIF).forEach(function (k) { f['t-' + k].isi(TARIF[k]); });
     var jalan = function (e) {
-      if (e && e.target === f.geser) f.pesanan.value = f.geser.value; else f.geser.value = f.pesanan.value;
+      if (e && e.target === f.geser) f.pesanan.isi(f.geser.value); else f.geser.value = nilai(f.pesanan);
       var ok = true;
-      $$('input[type=number]', kalk).forEach(function (el) {
-        var baik = el.value !== '' && el.checkValidity(); ok = ok && baik;
-        salah(el, baik ? '' : 'Enter a number, ' + (el.max ? angka(el.min) + ' to ' + angka(el.max) : 'starting from ' + angka(el.min)) + '.');
+      $$('[data-angka]', kalk).forEach(function (el) {
+        var baik = el.checkValidity(); ok = ok && baik;
+        salah(el, baik ? '' : 'Enter a number, ' + (el.dataset.max ? angka(el.dataset.min) + ' to ' + angka(el.dataset.max) : 'starting from ' + angka(el.dataset.min)) + '.');
       });
       $('#struk-isi').hidden = !ok; $('#struk-salah').hidden = ok;
       if (!ok) return;
-      var t = {}; Object.keys(TARIF).forEach(function (k) { t[k] = +f['t-' + k].value; });
-      var x = { pesanan: +f.pesanan.value, isi: +f.isi.value, stok: +f.stok.value, ukuran: f.ukuran.value }, r = hitung(x, t);
+      var t = {}; Object.keys(TARIF).forEach(function (k) { t[k] = nilai(f['t-' + k]); });
+      var x = { pesanan: nilai(f.pesanan), isi: nilai(f.isi), stok: nilai(f.stok), ukuran: f.ukuran.value }, r = hitung(x, t);
       ['simpan', 'ambil', 'kemas', 'terima', 'total'].forEach(function (k) { $('#r-' + k).textContent = rp(r[k]); });
       $('#r-per').textContent = rp(r.per);
-      var sendiri = +f.sewa.value + f.staf.value * f.gaji.value + +f.lain.value, beda = sendiri - r.total;
+      var sendiri = nilai(f.sewa) + nilai(f.staf) * nilai(f.gaji) + nilai(f.lain), beda = sendiri - r.total;
       $('#r-sendiri').textContent = rp(sendiri); $('#baris-sendiri').hidden = !sendiri;
       $('#r-banding').textContent = !sendiri ? 'Have your own warehouse? Enter its costs to compare.' : Math.abs(beda) < sendiri * .05 ? 'With these numbers, the costs are about the same. Compare stock accuracy and peak capacity too.'
         : beda > 0 ? 'With these numbers, fulfillment is lower by ' + rp(beda) + ' per month.' : 'With these numbers, your own warehouse is lower by ' + rp(-beda) + ' per month. Fulfillment may not be worth it on cost alone yet.';
@@ -526,12 +564,12 @@
       e.preventDefault();
       if (sibukTarif) return;
       [tarif.dari, tarif.ke].forEach(function (el) { salah(el, el.dataset.id ? '' : 'Choose a location from the list.'); });
-      $$('input[type=number]', tarif).forEach(function (el) { salah(el, el.value && el.checkValidity() ? '' : 'Enter a number, ' + angka(el.min) + ' to ' + angka(el.max) + '.'); });
+      $$('[data-angka]', tarif).forEach(function (el) { salah(el, el.checkValidity() ? '' : 'Enter a number, ' + angka(el.dataset.min) + ' to ' + angka(el.dataset.max) + '.'); });
       var buruk = $('[aria-invalid=true]', tarif);
       if (buruk) { var d = buruk.closest('details'); if (d) d.open = true; return buruk.focus(); }
       sibukTarif = true; hasilTarif.innerHTML = '<p role="status">Looking for rates...</p>';
-      var kg = +tarif.berat.value;
-      tanyaAman('pricingDomestic', 'ParamPricingDomesticInput', { originAreaId: +tarif.dari.dataset.id, destinationAreaId: +tarif.ke.dataset.id, weight: kg, length: +tarif.panjang.value, width: +tarif.lebar.value, height: +tarif.tinggi.value, itemValue: 100000, validToOrder: true }, '{ edges { node { logistic { name logoURL } rate { name } minDay maxDay totalPrice } } }').then(function (r) {
+      var kg = nilai(tarif.berat);
+      tanyaAman('pricingDomestic', 'ParamPricingDomesticInput', { originAreaId: +tarif.dari.dataset.id, destinationAreaId: +tarif.ke.dataset.id, weight: kg, length: nilai(tarif.panjang), width: nilai(tarif.lebar), height: nilai(tarif.tinggi), itemValue: 100000, validToOrder: true }, '{ edges { node { logistic { name logoURL } rate { name } minDay maxDay totalPrice } } }').then(function (r) {
         tarifIni = (r && r.edges || []).map(function (x) { return x.node; });
         if (!tarifIni.length) { hasilTarif.innerHTML = '<p class="peringatan" role="status">No rates for this route yet. Try another nearby location.</p>'; return; }
         hasilTarif.innerHTML = '<div class="tarif-atas"><h3 tabindex="-1">' + tarifIni.length + ' rates found' + ketContoh + '</h3><fieldset class="isian"><legend class="sr">Sort</legend><div class="pil"><label><input type="radio" name="urut" value="murah" checked>Cheapest</label><label><input type="radio" name="urut" value="cepat">Fastest</label></div></fieldset></div>' +
