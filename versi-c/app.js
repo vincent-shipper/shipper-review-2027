@@ -365,6 +365,10 @@
      Di WordPress, plugin Shipper WhatsApp and Tools mengisi shipperApi dan shipperCaptcha. Tanpa itu, jawabannya data contoh dengan bentuk yang sama. */
   var api = window.shipperApi, GANGGUAN = 'Layanan sedang bermasalah. Coba lagi sebentar.';
   var KURIR = { 1: 'JNE', 3: 'RPX', 4: 'POS Indonesia', 5: 'SiCepat', 9: 'J&T', 15: 'Ninja Xpress', 25: 'GoSend', 27: 'Lalamove', 31: 'GrabExpress', 33: 'SAP', 37: 'Shipper', 38: 'Indah Cargo', 39: 'Anteraja', 40: 'Shopee Express', 42: 'Lazada Express', 46: 'J&T Cargo', 47: 'LEX (HQ)', 48: 'Ondelivery', 52: 'Sentral Cargo', 61: 'Ninja Cargo' };
+  /* Logo dari CDN Shipper, disimpan sebagai img/kurir/logo-<id>.webp. Lazada belum punya; Ninja Cargo memakai logo yang sama dengan Ninja Xpress, jadi tampil sebagai nama. Kalau gambar gagal dimuat, namanya yang tampil. */
+  function fileLogo(id) { return KURIR[id] && [42, 47, 61].indexOf(+id) < 0 ? akar + 'img/kurir/logo-' + id + '.webp' : ''; }
+  function logoKurir(nama, url) { return url ? '<img class="logo-kurir" src="' + esc(url) + '" width="240" height="90" alt="' + esc(nama) + '">' : esc(nama); }
+  document.addEventListener('error', function (e) { if (e.target.className === 'logo-kurir') e.target.replaceWith(e.target.alt); }, true);
   function tanya(nama, jenis, isi, kolom, token) {
     if (!api) return new Promise(function (ok) { setTimeout(function () { ok(CONTOH[nama](isi)); }, 400); });
     var kepala = { 'Content-Type': 'application/json', 'X-App-Name': 'shp-homepage-v5', 'X-App-Version': '1.0.0' };
@@ -386,13 +390,14 @@
   var RIWAYAT = {
     'SHP-DEMO-001': [[9], ['2026-12-22T09:40', 'Dalam perjalanan', 'Berangkat menuju Makassar'], ['2026-12-21T20:15', 'Dalam perjalanan', 'Selesai disortir di Jakarta'], ['2026-12-21T14:02', 'Diambil kurir', '']],
     'SHP-DEMO-002': [[1], ['2026-12-19T11:00', 'Diambil kurir', ''], ['2026-12-21T15:12', 'Paket diterima', 'Diterima di alamat tujuan'], ['2026-12-21T09:05', 'Dalam perjalanan', 'Dibawa kurir']],
-    'SHP-DEMO-003': [[5, 39], ['2026-12-22T08:05', 'Pengiriman tertahan', 'Ditahan karena alamat belum lengkap'], ['2026-12-21T13:45', 'Diambil kurir', '']]
+    'SHP-DEMO-003': [[5, 39], ['2026-12-22T08:05', 'Pengiriman tertahan', 'Ditahan karena alamat belum lengkap'], ['2026-12-21T13:45', 'Diambil kurir', '']],
+    'SHP-DEMO-004': [[37]]
   };
   var CONTOH = {
-    logisticRefSuggestion: function (p) { return p.referenceNo.reduce(function (a, n) { return a.concat(RIWAYAT[n] ? RIWAYAT[n][0] : []); }, []); },
+    logisticRefSuggestion: function (p) { return p.referenceNo.reduce(function (a, n) { n = n.toUpperCase(); return a.concat(RIWAYAT[n] ? RIWAYAT[n][0] : []); }, []); },
     trackingDirect: function (p) {
-      return p.referenceNo.filter(function (n) { return RIWAYAT[n] && RIWAYAT[n][0][0] === p.logisticId; }).map(function (n) {
-        return { referenceNo: n, logistic: { id: p.logisticId }, shipmentDate: RIWAYAT[n].slice(1).map(function (r) { return r[0]; }).sort()[0], consigner: { name: 'Toko Contoh', address: 'Jakarta' }, consignee: { name: 'Penerima Contoh', address: 'Makassar' }, details: RIWAYAT[n].slice(1).map(function (r) { return { datetime: r[0], shipperStatus: { name: r[1] }, logisticStatus: { description: r[2] } }; }) };
+      return p.referenceNo.map(function (n) { return n.toUpperCase(); }).filter(function (n) { return RIWAYAT[n] && RIWAYAT[n][0][0] === p.logisticId; }).map(function (n) {
+        return { referenceNo: n, logistic: { id: p.logisticId }, shipmentDate: RIWAYAT[n].slice(1).map(function (r) { return r[0]; }).sort()[0] || '2026-12-22', consigner: { name: 'Toko Contoh', address: 'Jakarta' }, consignee: { name: 'Penerima Contoh', address: 'Makassar' }, details: RIWAYAT[n].slice(1).map(function (r) { return { datetime: r[0], shipperStatus: { name: r[1] }, logisticStatus: { description: r[2] } }; }) };
       });
     },
     locationProjection: function (p) {
@@ -401,7 +406,7 @@
     },
     pricingDomestic: function (p) {
       var kg = Math.ceil(Math.max(p.weight, p.length * p.width * p.height / 6000)), jauh = p.originAreaId === p.destinationAreaId ? 1 : 1.8;
-      return { edges: [['JNE', 'REG', 11000, 2, 3], ['J&T', 'EZ', 10500, 2, 4], ['SiCepat', 'REG', 10000, 2, 3], ['SiCepat', 'BEST', 17000, 1, 1], ['Anteraja', 'Regular', 9500, 2, 4], ['Ninja Xpress', 'Standard', 9800, 3, 5], ['SAP', 'REG', 9000, 3, 5]].map(function (t) { return { node: { logistic: { name: t[0] }, rate: { name: t[1] }, minDay: t[3], maxDay: t[4], totalPrice: Math.round(t[2] * kg * jauh / 100) * 100 } }; }) };
+      return { edges: [[1, 'REG', 11000, 2, 3], [9, 'EZ', 10500, 2, 4], [5, 'REG', 10000, 2, 3], [5, 'BEST', 17000, 1, 1], [39, 'Regular', 9500, 2, 4], [15, 'Standard', 9800, 3, 5], [33, 'REG', 9000, 3, 5]].map(function (t) { return { node: { logistic: { name: KURIR[t[0]], logoURL: fileLogo(t[0]) }, rate: { name: t[1] }, minDay: t[3], maxDay: t[4], totalPrice: Math.round(t[2] * kg * jauh / 100) * 100 } }; }) };
     }
   };
   var ketContoh = api ? '' : ', data contoh';
@@ -410,26 +415,27 @@
   /* ---------- lacak ---------- */
   var track = $('#track');
   if (track) {
-    var resi = track.resi, kurir = track.kurir, kotakKurir = $('#pilih-kurir'), keluar = $('#hasil'), sibuk = false;
+    var resi = track.resi, kurir = $('#kurir'), kotakKurir = $('#pilih-kurir'), keluar = $('#hasil'), sibuk = false;
     var tawarkan = function (ids) {
-      var opsi = function (id) { return '<option value="' + id + '">' + esc(KURIR[id]) + '</option>'; }, lain = Object.keys(KURIR).filter(function (id) { return ids.indexOf(+id) < 0; });
-      kurir.innerHTML = '<option value="">Pilih kurir</option>' + (ids.length ? '<optgroup label="Kemungkinan besar">' + ids.map(opsi).join('') + '</optgroup>' : '') + '<optgroup label="Kurir lain">' + lain.map(opsi).join('') + '</optgroup>';
+      var kisi = function (daftar) { return '<div class="kisi-kurir">' + daftar.map(function (id) { return '<label><input type="radio" name="kurir" value="' + id + '">' + logoKurir(KURIR[id], fileLogo(id)) + '</label>'; }).join('') + '</div>'; }, lain = Object.keys(KURIR).filter(function (id) { return ids.indexOf(+id) < 0; });
+      kurir.innerHTML = ids.length ? kisi(ids) + '<details class="lipat"><summary>Kurir lain</summary>' + kisi(lain) + '</details>' : kisi(lain);
       kotakKurir.hidden = false;
     };
+    var terpilih = function () { var r = $('input:checked', kurir); return r ? +r.value : 0; };
     var waktu = function (t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('id-ID', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
     var kartuPaket = function (d) {
-      var r = d.details.slice().sort(function (a, b) { return new Date(b.datetime) - new Date(a.datetime); }).map(function (x) { return { t: waktu(x.datetime), s: x.shipperStatus && x.shipperStatus.name || '', k: x.logisticStatus && x.logisticStatus.description || '' }; });
-      var s = r[0].s || r[0].k, kelas = /gagal|fail|tertahan|menunggu|pending|retur|batal|cancel/i.test(s) ? 'awas' : /diterima|terkirim|delivered/i.test(s) ? 'ok' : '';
+      var r = (d.details || []).slice().sort(function (a, b) { return new Date(b.datetime) - new Date(a.datetime); }).map(function (x) { return { t: waktu(x.datetime), s: x.shipperStatus && x.shipperStatus.name || '', k: x.logisticStatus && x.logisticStatus.description || '' }; });
+      var kini = r[0] || { s: 'Belum ada riwayat perjalanan', k: 'Kurir belum mencatat perjalanan paket ini. Coba lagi nanti.' }, s = kini.s || kini.k, kelas = /gagal|fail|tertahan|menunggu|pending|retur|batal|cancel/i.test(s) ? 'awas' : /diterima|terkirim|delivered/i.test(s) ? 'ok' : '';
       var kirim = new Date(d.shipmentDate || NaN), orang = function (o) { return o && o.name ? [o.name, o.address].filter(Boolean).join(', ') : ''; };
       var data = [['Tanggal kirim', isNaN(kirim) ? '' : kirim.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })], ['Pengirim', orang(d.consigner)], ['Penerima', orang(d.consignee)]].map(function (b) { return b[1] && '<div><dt>' + b[0] + '</dt><dd>' + esc(b[1]) + '</dd></div>'; }).join('');
-      return '<article class="paket ' + kelas + '"><div><p class="angka"><b>' + esc(d.referenceNo) + '</b>, ' + esc(d.logistic && KURIR[d.logistic.id] || d.logistic && d.logistic.name || '') + ketContoh + '</p><h3>' + esc(s) + '</h3><p>' + esc(r[0].s ? r[0].k : '') + '</p></div>' + (data ? '<dl class="orang">' + data + '</dl>' : '') + '<ol class="riwayat">' +
-        r.map(function (x) { return '<li><time>' + x.t + '</time><span>' + esc(x.k || x.s) + '</span></li>'; }).join('') + '</ol></article>';
+      var l = d.logistic || {}, logo = logoKurir(KURIR[l.id] || l.name || '', fileLogo(l.id) || l.logoURL);
+      return '<article class="paket ' + kelas + '"><div><p class="paket-kurir">' + logo + '</p><p class="angka"><b>' + esc(d.referenceNo) + '</b>' + ketContoh + '</p><h3>' + esc(s) + '</h3><p>' + esc(kini.s ? kini.k : '') + '</p></div>' + (data ? '<dl class="orang">' + data + '</dl>' : '') + (r.length ? '<ol class="riwayat">' + r.map(function (x) { return '<li><time>' + x.t + '</time><span>' + (x.s && '<b>' + esc(x.s) + '</b>') + (x.k !== x.s ? esc(x.k) : '') + '</span></li>'; }).join('') + '</ol>' : '') + '</article>';
     };
     var lacak = function (daftar, id) {
-      return tanyaAman('trackingDirect', 'TrackingDirectInput', { logisticId: id, referenceNo: daftar }, '{ referenceNo shipmentDate logistic { id name } consigner { name address } consignee { name address } details { datetime shipperStatus { name } logisticStatus { description } } }').then(function (hasil) {
-        var ada = [].concat(hasil || []).filter(function (d) { return d && d.referenceNo && d.details && d.details.length; }), nomor = ada.map(function (d) { return d.referenceNo.toUpperCase(); });
-        var tak = daftar.filter(function (n) { return nomor.indexOf(n) < 0; });
-        if (tak.length) { if (kotakKurir.hidden) tawarkan([id]); kurir.value = id; }
+      return tanyaAman('trackingDirect', 'TrackingDirectInput', { logisticId: id, referenceNo: daftar }, '{ referenceNo shipmentDate logistic { id name logoURL } consigner { name address } consignee { name address } details { datetime shipperStatus { name } logisticStatus { description } } }').then(function (hasil) {
+        var ada = [].concat(hasil || []).filter(function (d) { return d && d.referenceNo && (d.details && d.details.length || d.shipmentDate || d.consigner && d.consigner.name || d.consignee && d.consignee.name); }), nomor = ada.map(function (d) { return d.referenceNo.toUpperCase(); });
+        var tak = daftar.filter(function (n) { return nomor.indexOf(n.toUpperCase()) < 0; });
+        if (tak.length) { if (kotakKurir.hidden) tawarkan([id]); $('[value="' + id + '"]', kurir).checked = true; }
         salah(resi, tak.length ? 'Tidak ditemukan di ' + KURIR[id] + ': ' + tak.join(', ') + '. Periksa nomornya atau pilih kurir lain.' : '');
         keluar.innerHTML = ada.length ? '<h2 tabindex="-1" class="sr">Hasil pelacakan</h2>' + ada.map(kartuPaket).join('') : '';
         if (ada.length) $('h2', keluar).focus({ preventScroll: true }), keluar.scrollIntoView({ block: 'nearest' }); else resi.focus();
@@ -437,16 +443,16 @@
     };
     var cari = function () {
       if (sibuk) return;
-      var daftar = resi.value.toUpperCase().split(/[\s,;]+/).filter(function (n, i, all) { return n && all.indexOf(n) === i; });
+      var daftar = resi.value.split(/[\s,;]+/).filter(function (n, i, all) { return n && all.indexOf(n) === i; });
       keluar.innerHTML = '';
       if (!daftar.length || daftar.length > 10) { salah(resi, daftar.length ? 'Maksimal 10 nomor sekali lacak. Anda memasukkan ' + daftar.length + '.' : 'Masukkan nomor resi dulu.'); return resi.focus(); }
       salah(resi, ''); salah(kurir, '');
-      if (!kotakKurir.hidden && !kurir.value) { salah(kurir, 'Pilih kurirnya dulu.'); return kurir.focus(); }
+      if (!kotakKurir.hidden && !terpilih()) { salah(kurir, 'Pilih kurirnya dulu.'); return $('input', kurir).focus(); }
       sibuk = true; keluar.innerHTML = '<p role="status">Mencari paket Anda...</p>';
-      (kurir.value ? lacak(daftar, +kurir.value) : tanya('logisticRefSuggestion', 'ParamLogisticRefSuggestionInput', { referenceNo: daftar }, '').catch(function () { return []; }).then(function (ids) {
+      (terpilih() ? lacak(daftar, terpilih()) : tanya('logisticRefSuggestion', 'ParamLogisticRefSuggestionInput', { referenceNo: daftar }, '').catch(function () { return []; }).then(function (ids) {
         ids = (ids || []).map(Number).filter(function (id, i, all) { return KURIR[id] && all.indexOf(id) === i; });
         if (ids.length === 1) return lacak(daftar, ids[0]);
-        tawarkan(ids); keluar.innerHTML = ''; kurir.focus();
+        tawarkan(ids); keluar.innerHTML = ''; $('input', kurir).focus();
       })).catch(function (e) { keluar.innerHTML = '<p class="peringatan" role="alert">' + esc(alasan(e)) + '</p>'; }).then(function () { sibuk = false; });
     };
     resi.addEventListener('input', function () { kotakKurir.hidden = true; kurir.innerHTML = ''; });
@@ -495,7 +501,7 @@
     var gambarTarif = function (urutan, semua) {
       var t = tarifIni.slice().sort(function (a, b) { return urutan === 'cepat' ? a.minDay - b.minDay || a.maxDay - b.maxDay || a.totalPrice - b.totalPrice : a.totalPrice - b.totalPrice; });
       var lama = function (x) { return !x.maxDay ? 'Hari ini' : x.maxDay === 1 ? '1 hari' : (x.minDay === x.maxDay ? x.maxDay : x.minDay + '–' + x.maxDay) + ' hari'; };
-      $('#tarif-isi').innerHTML = t.slice(0, semua ? t.length : 8).map(function (x) { return '<tr><th scope="row">' + esc(x.logistic.name) + '</th><td data-l="Layanan">' + esc(x.rate.name) + '</td><td data-l="Perkiraan tiba">' + lama(x) + '</td><td data-l="Tarif"><b>' + rp(x.totalPrice) + '</b></td></tr>'; }).join('');
+      $('#tarif-isi').innerHTML = t.slice(0, semua ? t.length : 8).map(function (x) { return '<tr><th scope="row">' + logoKurir(x.logistic.name, x.logistic.logoURL) + '</th><td data-l="Layanan">' + esc(x.rate.name) + '</td><td data-l="Perkiraan tiba">' + lama(x) + '</td><td data-l="Tarif"><b>' + rp(x.totalPrice) + '</b></td></tr>'; }).join('');
       $('#tarif-semua').hidden = semua || t.length <= 8;
     };
     hasilTarif.addEventListener('change', function () { gambarTarif($('[name=urut]:checked', hasilTarif).value, $('#tarif-semua').hidden); });
@@ -509,7 +515,7 @@
       if (buruk) { var d = buruk.closest('details'); if (d) d.open = true; return buruk.focus(); }
       sibukTarif = true; hasilTarif.innerHTML = '<p role="status">Mencari tarif...</p>';
       var kg = +tarif.berat.value;
-      tanyaAman('pricingDomestic', 'ParamPricingDomesticInput', { originAreaId: +tarif.dari.dataset.id, destinationAreaId: +tarif.ke.dataset.id, weight: kg, length: +tarif.panjang.value, width: +tarif.lebar.value, height: +tarif.tinggi.value, itemValue: 100000, validToOrder: true }, '{ edges { node { logistic { name } rate { name } minDay maxDay totalPrice } } }').then(function (r) {
+      tanyaAman('pricingDomestic', 'ParamPricingDomesticInput', { originAreaId: +tarif.dari.dataset.id, destinationAreaId: +tarif.ke.dataset.id, weight: kg, length: +tarif.panjang.value, width: +tarif.lebar.value, height: +tarif.tinggi.value, itemValue: 100000, validToOrder: true }, '{ edges { node { logistic { name logoURL } rate { name } minDay maxDay totalPrice } } }').then(function (r) {
         tarifIni = (r && r.edges || []).map(function (x) { return x.node; });
         if (!tarifIni.length) { hasilTarif.innerHTML = '<p class="peringatan" role="status">Belum ada tarif untuk rute ini. Coba lokasi terdekat lain.</p>'; return; }
         hasilTarif.innerHTML = '<div class="tarif-atas"><h3 tabindex="-1">' + tarifIni.length + ' pilihan tarif' + ketContoh + '</h3><fieldset class="isian"><legend class="sr">Urutkan</legend><div class="pil"><label><input type="radio" name="urut" value="murah" checked>Termurah</label><label><input type="radio" name="urut" value="cepat">Tercepat</label></div></fieldset></div>' +
