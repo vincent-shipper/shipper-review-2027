@@ -26,7 +26,7 @@
     if (!d && !mobile) return;
     tutupMenu(); (mobile ? burger : $('summary', d)).focus();
   });
-  document.addEventListener('click', function (e) { if (!nav.contains(e.target) && e.target !== burger || e.target.closest('#nav a')) tutupMenu(); });
+  document.addEventListener('click', function (e) { if (!nav.contains(e.target) && e.target !== burger || e.target.closest('#nav a,#nav>.btn')) tutupMenu(); });
   var file = location.pathname.split('/').pop() || 'index.html';
   $$('#nav a').forEach(function (a) { if (a.getAttribute('href') === file) { a.setAttribute('aria-current', 'page'); var d = a.closest('details'); if (d) $('summary', d).classList.add('sini'); } });
 
