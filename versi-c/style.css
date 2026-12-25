@@ -552,11 +552,21 @@ dialog .baris .btn{flex:0 1 auto}
 .lacak-form textarea{font-size:var(--t-lede);font-weight:650}
 .lacak-form .salah{color:var(--merah-terang);font-weight:650}
 .lacak-form .isian [aria-invalid=true]{border-color:var(--merah-terang);box-shadow:0 0 0 2px var(--merah-terang)}
+.tarif-form{display:grid;gap:18px 20px;align-items:start;margin-bottom:32px}
+@media(min-width:900px){.tarif-form{grid-template-columns:1fr 1fr 150px}.tarif-form>:is(.lipat,.btn,.kecil){grid-column:1/-1}}
+.tarif-form>.btn{justify-self:start}
+.tarif-form .ukuran{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:12px;align-items:end;padding-bottom:16px}
+.area{position:relative}
+.area ul{position:absolute;z-index:5;top:100%;left:0;right:0;margin-top:6px;max-height:300px;overflow:auto;padding:8px;border:1px solid var(--garis);border-radius:4px;background:var(--putih);box-shadow:0 18px 40px color-mix(in srgb,var(--gelap-2) 25%,transparent)}
+.area li{min-height:44px;padding:10px;border-radius:4px;line-height:1.35}
+.area [role=option]{cursor:pointer}.area [role=option]:is(:hover,[aria-selected=true]){background:var(--muda)}
+.tarif-atas h3:focus{outline:0}
+.contoh[hidden]{display:none}
+.tarif-atas{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:12px}
+#tarif-hasil .baris{margin-block:20px 14px}
 .paket{display:grid;gap:20px;border:1px solid var(--garis);padding:clamp(18px,3vw,36px);margin-bottom:24px}
 .paket h3{font-size:var(--t-3)}
 .paket.ok{background:var(--hijau-muda)}.paket.awas{background:var(--kuning-muda)}
-.jejak{height:6px;margin:12px 0 10px;border-radius:4px;background:linear-gradient(90deg,var(--merah) calc(var(--p)*100%),var(--garis) 0)}
-.kota{display:flex;justify-content:space-between;font-weight:700}
 .riwayat li{display:grid;grid-template-columns:130px 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid var(--garis-form)}
 @media(max-width:500px){.riwayat li{grid-template-columns:1fr}}
 

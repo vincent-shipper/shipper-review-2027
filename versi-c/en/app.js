@@ -361,33 +361,160 @@
     });
   }
 
-  /* ---------- lacak, data contoh ---------- */
+  /* ---------- API Shipper: sama dengan situs lama ----------
+     Di WordPress, plugin Shipper WhatsApp and Tools mengisi shipperApi dan shipperCaptcha. Tanpa itu, jawabannya data contoh dengan bentuk yang sama. */
+  var api = window.shipperApi, GANGGUAN = 'The service is having trouble. Try again in a moment.';
+  var KURIR = { 1: 'JNE', 3: 'RPX', 4: 'POS Indonesia', 5: 'SiCepat', 9: 'J&T', 15: 'Ninja Xpress', 25: 'GoSend', 27: 'Lalamove', 31: 'GrabExpress', 33: 'SAP', 37: 'Shipper', 38: 'Indah Cargo', 39: 'Anteraja', 40: 'Shopee Express', 42: 'Lazada Express', 46: 'J&T Cargo', 47: 'LEX (HQ)', 48: 'Ondelivery', 52: 'Sentral Cargo', 61: 'Ninja Cargo' };
+  function tanya(nama, jenis, isi, kolom, token) {
+    if (!api) return new Promise(function (ok) { setTimeout(function () { ok(CONTOH[nama](isi)); }, 400); });
+    var kepala = { 'Content-Type': 'application/json', 'X-App-Name': 'shp-homepage-v5', 'X-App-Version': '1.0.0' };
+    if (token) kepala['X-HCaptcha-Token'] = token;
+    return fetch(api.url, { method: 'POST', headers: kepala, signal: AbortSignal.timeout(20000), body: JSON.stringify({ operationName: nama, variables: { isi: isi }, query: 'query ' + nama + '($isi: ' + jenis + '!) { ' + nama + '(p: $isi) ' + kolom + ' }' }) })
+      .then(function (r) { return r.json(); }).then(function (j) {
+        var e = j.errors && j.errors[0];
+        if (e) throw { pesan: e.extensions && e.extensions.errorMessage };
+        return j.data[nama];
+      });
+  }
+  /* Cek bot dulu, seperti di situs lama. Pencarian lokasi dan tebakan kurir tidak memerlukannya. */
+  function tanyaAman(nama, jenis, isi, kolom) {
+    return (api ? window.shipperCaptcha() : Promise.resolve()).then(function (token) { return tanya(nama, jenis, isi, kolom, token); });
+  }
+  function alasan(e) { return e === 'challenge-closed' ? 'The security check wasn’t finished. Try again.' : e && e.pesan || GANGGUAN; }
+
+  var LOKASI = [[101, 'DKI Jakarta', 'Jakarta Pusat', 'Menteng', 'Cikini'], [102, 'DKI Jakarta', 'Jakarta Pusat', 'Gambir', 'Kebon Kelapa'], [103, 'DKI Jakarta', 'Jakarta Selatan', 'Tebet', 'Tebet Barat'], [104, 'Jawa Barat', 'Bandung, Kota', 'Coblong', 'Dago'], [105, 'Jawa Timur', 'Surabaya, Kota', 'Gubeng', 'Airlangga'], [106, 'Bali', 'Denpasar, Kota', 'Denpasar Selatan', 'Sanur'], [107, 'Sulawesi Selatan', 'Makassar, Kota', 'Panakkukang', 'Masale'], [108, 'Sumatera Utara', 'Medan, Kota', 'Medan Baru', 'Babura']];
+  var RIWAYAT = {
+    'SHP-DEMO-001': [[9], ['2026-12-22T09:40', 'In transit', 'Departed for Makassar'], ['2026-12-21T20:15', 'In transit', 'Sorted in Jakarta'], ['2026-12-21T14:02', 'Picked up by courier', '']],
+    'SHP-DEMO-002': [[1], ['2026-12-19T11:00', 'Picked up by courier', ''], ['2026-12-21T15:12', 'Delivered', 'Received at the destination'], ['2026-12-21T09:05', 'In transit', 'Out for delivery']],
+    'SHP-DEMO-003': [[5, 39], ['2026-12-22T08:05', 'Delivery on hold', 'Held because the address is incomplete'], ['2026-12-21T13:45', 'Picked up by courier', '']]
+  };
+  var CONTOH = {
+    logisticRefSuggestion: function (p) { return p.referenceNo.reduce(function (a, n) { return a.concat(RIWAYAT[n] ? RIWAYAT[n][0] : []); }, []); },
+    trackingDirect: function (p) {
+      return p.referenceNo.filter(function (n) { return RIWAYAT[n] && RIWAYAT[n][0][0] === p.logisticId; }).map(function (n) {
+        return { referenceNo: n, logistic: { id: p.logisticId }, details: RIWAYAT[n].slice(1).map(function (r) { return { datetime: r[0], shipperStatus: { name: r[1] }, logisticStatus: { description: r[2] } }; }) };
+      });
+    },
+    locationProjection: function (p) {
+      var q = p.searchText.replace(/%/g, '').toLowerCase();
+      return { edges: LOKASI.filter(function (l) { return l.join(' ').toLowerCase().indexOf(q) > -1; }).map(function (l) { return { node: { admLevel2: { longName: l[1] }, admLevel3: { longName: l[2] }, admLevel4: { longName: l[3] }, admLevel5: { longName: l[4] }, currentAdmLevel: { id: String(l[0]) } } }; }) };
+    },
+    pricingDomestic: function (p) {
+      var kg = Math.ceil(Math.max(p.weight, p.length * p.width * p.height / 6000)), jauh = p.originAreaId === p.destinationAreaId ? 1 : 1.8;
+      return { edges: [['JNE', 'REG', 11000, 2, 3], ['J&T', 'EZ', 10500, 2, 4], ['SiCepat', 'REG', 10000, 2, 3], ['SiCepat', 'BEST', 17000, 1, 1], ['Anteraja', 'Regular', 9500, 2, 4], ['Ninja Xpress', 'Standard', 9800, 3, 5], ['SAP', 'REG', 9000, 3, 5]].map(function (t) { return { node: { logistic: { name: t[0] }, rate: { name: t[1] }, minDay: t[3], maxDay: t[4], totalPrice: Math.round(t[2] * kg * jauh / 100) * 100 } }; }) };
+    }
+  };
+  var ketContoh = api ? '' : ', sample data';
+  if (api) $$('.contoh').forEach(function (el) { el.hidden = true; });
+
+  /* ---------- lacak ---------- */
   var track = $('#track');
   if (track) {
-    var DEMO = {
-      'SHP-DEMO-001': { s: 'In transit', p: .6, a: 'Jakarta', b: 'Makassar', e: 'Estimated arrival 24 Dec 2026', r: [['22 Dec, 09:40', 'Departed for Makassar'], ['21 Dec, 20:15', 'Sorted in Jakarta'], ['21 Dec, 14:02', 'Picked up by courier']] },
-      'SHP-DEMO-002': { s: 'Delivered', k: 'ok', p: 1, a: 'Surabaya', b: 'Denpasar', e: 'Arrived 21 Dec 2026, 15:12 WITA', r: [['21 Dec, 15:12', 'Received at the destination'], ['21 Dec, 09:05', 'Out for delivery'], ['19 Dec, 11:00', 'Picked up by courier']] },
-      'SHP-DEMO-003': { s: 'Incomplete address', k: 'awas', p: .18, a: 'Bandung', b: 'Medan', e: 'Waiting for address', n: 'Send your house number, RT/RW, and a landmark to the seller. The parcel moves again once the address is updated.', r: [['22 Dec, 08:05', 'Held because the address is incomplete'], ['21 Dec, 13:45', 'Picked up by courier']] }
+    var resi = track.resi, kurir = track.kurir, kotakKurir = $('#pilih-kurir'), keluar = $('#hasil'), sibuk = false;
+    var tawarkan = function (ids) {
+      var opsi = function (id) { return '<option value="' + id + '">' + esc(KURIR[id]) + '</option>'; }, lain = Object.keys(KURIR).filter(function (id) { return ids.indexOf(+id) < 0; });
+      kurir.innerHTML = '<option value="">Choose a courier</option>' + (ids.length ? '<optgroup label="Kemungkinan besar">' + ids.map(opsi).join('') + '</optgroup>' : '') + '<optgroup label="Kurir lain">' + lain.map(opsi).join('') + '</optgroup>';
+      kotakKurir.hidden = false;
     };
-    var resi = track.resi, keluar = $('#hasil'), tunggu;
-    var cari = function () {
-      var daftar = resi.value.toUpperCase().split(/[\s,;]+/).filter(function (n, i, all) { return n && all.indexOf(n) === i; });
-      clearTimeout(tunggu); keluar.innerHTML = '';
-      if (!daftar.length || daftar.length > 10) { salah(resi, daftar.length ? 'You can track up to 10 numbers at once. You entered ' + daftar.length + '.' : 'Enter a tracking number first.'); return resi.focus(); }
-      salah(resi, ''); keluar.innerHTML = '<p role="status">Looking for your parcel...</p>';
-      tunggu = setTimeout(function () {
-        var ada = daftar.filter(function (n) { return Object.prototype.hasOwnProperty.call(DEMO, n); }), tak = daftar.filter(function (n) { return ada.indexOf(n) < 0; });
-        salah(resi, tak.length ? 'Not found: ' + tak.join(', ') + '. Check the number on the parcel label.' : '');
-        keluar.innerHTML = ada.length ? '<h2 tabindex="-1" class="sr">Tracking results</h2>' + ada.map(function (n) {
-          var d = DEMO[n];
-          return '<article class="paket ' + (d.k || '') + '"><div><p class="angka"><b>' + n + '</b>, sample data</p><h3>' + d.s + '</h3><p>' + d.e + '</p></div>' + (d.n ? '<p class="peringatan">' + d.n + '</p>' : '') +
-            '<div><div class="jejak" style="--p:' + d.p + '"></div><div class="kota"><span>' + d.a + '</span><span>' + d.b + '</span></div></div><ol class="riwayat">' +
-            d.r.map(function (r) { return '<li><time>' + r[0] + '</time><span>' + r[1] + '</span></li>'; }).join('') + '</ol></article>';
-        }).join('') : '';
+    var waktu = function (t) { var d = new Date(t); return isNaN(d) ? '' : d.toLocaleString('en-US', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); };
+    var kartuPaket = function (d) {
+      var r = d.details.slice().sort(function (a, b) { return new Date(b.datetime) - new Date(a.datetime); }).map(function (x) { return { t: waktu(x.datetime), s: x.shipperStatus && x.shipperStatus.name || '', k: x.logisticStatus && x.logisticStatus.description || '' }; });
+      var s = r[0].s || r[0].k, kelas = /gagal|fail|tertahan|menunggu|pending|retur|batal|cancel/i.test(s) ? 'awas' : /diterima|terkirim|delivered/i.test(s) ? 'ok' : '';
+      return '<article class="paket ' + kelas + '"><div><p class="angka"><b>' + esc(d.referenceNo) + '</b>, ' + esc(d.logistic && KURIR[d.logistic.id] || d.logistic && d.logistic.name || '') + ketContoh + '</p><h3>' + esc(s) + '</h3><p>' + esc(r[0].s ? r[0].k : '') + '</p></div><ol class="riwayat">' +
+        r.map(function (x) { return '<li><time>' + x.t + '</time><span>' + esc(x.k || x.s) + '</span></li>'; }).join('') + '</ol></article>';
+    };
+    var lacak = function (daftar, id) {
+      return tanyaAman('trackingDirect', 'TrackingDirectInput', { logisticId: id, referenceNo: daftar }, '{ referenceNo logistic { id name } details { datetime shipperStatus { name } logisticStatus { description } } }').then(function (hasil) {
+        var ada = [].concat(hasil || []).filter(function (d) { return d && d.referenceNo && d.details && d.details.length; }), nomor = ada.map(function (d) { return d.referenceNo.toUpperCase(); });
+        var tak = daftar.filter(function (n) { return nomor.indexOf(n) < 0; });
+        if (tak.length) { if (kotakKurir.hidden) tawarkan([id]); kurir.value = id; }
+        salah(resi, tak.length ? 'Not found with ' + KURIR[id] + ': ' + tak.join(', ') + '. Check the number or choose another courier.' : '');
+        keluar.innerHTML = ada.length ? '<h2 tabindex="-1" class="sr">Tracking results</h2>' + ada.map(kartuPaket).join('') : '';
         if (ada.length) $('h2', keluar).focus({ preventScroll: true }), keluar.scrollIntoView({ block: 'nearest' }); else resi.focus();
-      }, 600);
+      });
     };
+    var cari = function () {
+      if (sibuk) return;
+      var daftar = resi.value.toUpperCase().split(/[\s,;]+/).filter(function (n, i, all) { return n && all.indexOf(n) === i; });
+      keluar.innerHTML = '';
+      if (!daftar.length || daftar.length > 10) { salah(resi, daftar.length ? 'You can track up to 10 numbers at once. You entered ' + daftar.length + '.' : 'Enter a tracking number first.'); return resi.focus(); }
+      salah(resi, ''); salah(kurir, '');
+      if (!kotakKurir.hidden && !kurir.value) { salah(kurir, 'Choose the courier first.'); return kurir.focus(); }
+      sibuk = true; keluar.innerHTML = '<p role="status">Looking for your parcel...</p>';
+      (kurir.value ? lacak(daftar, +kurir.value) : tanya('logisticRefSuggestion', 'ParamLogisticRefSuggestionInput', { referenceNo: daftar }, '').catch(function () { return []; }).then(function (ids) {
+        ids = (ids || []).map(Number).filter(function (id, i, all) { return KURIR[id] && all.indexOf(id) === i; });
+        if (ids.length === 1) return lacak(daftar, ids[0]);
+        tawarkan(ids); keluar.innerHTML = ''; kurir.focus();
+      })).catch(function (e) { keluar.innerHTML = '<p class="peringatan" role="alert">' + esc(alasan(e)) + '</p>'; }).then(function () { sibuk = false; });
+    };
+    resi.addEventListener('input', function () { kotakKurir.hidden = true; kurir.innerHTML = ''; });
     track.addEventListener('submit', function (e) { e.preventDefault(); cari(); });
-    $$('[data-resi]').forEach(function (b) { b.addEventListener('click', function () { resi.value = b.dataset.resi; cari(); }); });
+    $$('[data-resi]').forEach(function (b) { b.addEventListener('click', function () { resi.value = b.dataset.resi; resi.dispatchEvent(new Event('input')); cari(); }); });
+  }
+
+  /* ---------- cek ongkir ---------- */
+  var tarif = $('#tarif');
+  if (tarif) {
+    var hasilTarif = $('#tarif-hasil'), sibukTarif = false, tarifIni = null;
+    [tarif.dari, tarif.ke].forEach(function (inp) {
+      var daftar = $('#' + inp.id + '-daftar'), tunda, urut = 0, aktif = -1;
+      var tutup = function () { daftar.hidden = true; daftar.innerHTML = ''; aktif = -1; inp.setAttribute('aria-expanded', 'false'); inp.removeAttribute('aria-activedescendant'); };
+      var pilih = function (li) { inp.value = li.textContent; inp.dataset.id = li.dataset.id; salah(inp, ''); urut++; tutup(); };
+      inp.addEventListener('input', function () {
+        var q = inp.value.trim(), ini = ++urut;
+        inp.dataset.id = ''; clearTimeout(tunda);
+        if (q.length < 3) return tutup();
+        tunda = setTimeout(function () {
+          tanya('locationProjection', 'ParamLocationProjectionInput', { searchText: '%' + q + '%', level: 5, pagePagination: { limit: 30, sortBy: ['loc_name'] } }, '{ edges { node { admLevel2 { longName } admLevel3 { longName } admLevel4 { longName } admLevel5 { longName } currentAdmLevel { id } } } }').then(function (r) {
+            if (ini !== urut) return;
+            tutup();
+            daftar.innerHTML = r.edges.map(function (x, i) {
+              var n = x.node;
+              return '<li role="option" id="' + inp.id + '-' + i + '" data-id="' + esc(n.currentAdmLevel.id) + '">' + esc([n.admLevel5, n.admLevel4, n.admLevel3, n.admLevel2].map(function (l) { return l && l.longName; }).filter(Boolean).join(', ')) + '</li>';
+            }).join('') || '<li class="kosong">No location with that name.</li>';
+            daftar.hidden = false; inp.setAttribute('aria-expanded', 'true');
+          }).catch(function () { if (ini === urut) salah(inp, GANGGUAN); });
+        }, 300);
+      });
+      inp.addEventListener('keydown', function (e) {
+        var li = $$('[role=option]', daftar);
+        if (e.key === 'Escape') return tutup();
+        if (e.key === 'Enter' && aktif > -1) { e.preventDefault(); return pilih(li[aktif]); }
+        if (!li.length || e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
+        e.preventDefault();
+        aktif = (aktif + (e.key === 'ArrowDown' ? 1 : aktif < 0 ? 0 : -1) + li.length) % li.length;
+        li.forEach(function (el, i) { el.setAttribute('aria-selected', String(i === aktif)); });
+        li[aktif].scrollIntoView({ block: 'nearest' }); inp.setAttribute('aria-activedescendant', li[aktif].id);
+      });
+      daftar.addEventListener('mousedown', function (e) { e.preventDefault(); });
+      daftar.addEventListener('click', function (e) { var li = e.target.closest('[role=option]'); if (li) pilih(li); });
+      inp.addEventListener('blur', tutup);
+    });
+    var gambarTarif = function (urutan, semua) {
+      var t = tarifIni.slice().sort(function (a, b) { return urutan === 'cepat' ? a.minDay - b.minDay || a.maxDay - b.maxDay || a.totalPrice - b.totalPrice : a.totalPrice - b.totalPrice; });
+      var lama = function (x) { return !x.maxDay ? 'Today' : x.maxDay === 1 ? '1 day' : (x.minDay === x.maxDay ? x.maxDay : x.minDay + '–' + x.maxDay) + ' days'; };
+      $('#tarif-isi').innerHTML = t.slice(0, semua ? t.length : 8).map(function (x) { return '<tr><th scope="row">' + esc(x.logistic.name) + '</th><td data-l="Layanan">' + esc(x.rate.name) + '</td><td data-l="Perkiraan tiba">' + lama(x) + '</td><td data-l="Tarif"><b>' + rp(x.totalPrice) + '</b></td></tr>'; }).join('');
+      $('#tarif-semua').hidden = semua || t.length <= 8;
+    };
+    hasilTarif.addEventListener('change', function () { gambarTarif($('[name=urut]:checked', hasilTarif).value, $('#tarif-semua').hidden); });
+    hasilTarif.addEventListener('click', function (e) { if (e.target.id === 'tarif-semua') { gambarTarif($('[name=urut]:checked', hasilTarif).value, true); $('h3', hasilTarif).focus(); } });
+    tarif.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (sibukTarif) return;
+      [tarif.dari, tarif.ke].forEach(function (el) { salah(el, el.dataset.id ? '' : 'Choose a location from the list.'); });
+      $$('input[type=number]', tarif).forEach(function (el) { salah(el, el.value && el.checkValidity() ? '' : 'Enter a number, ' + angka(el.min) + ' to ' + angka(el.max) + '.'); });
+      var buruk = $('[aria-invalid=true]', tarif);
+      if (buruk) { var d = buruk.closest('details'); if (d) d.open = true; return buruk.focus(); }
+      sibukTarif = true; hasilTarif.innerHTML = '<p role="status">Looking for rates...</p>';
+      var kg = +tarif.berat.value;
+      tanyaAman('pricingDomestic', 'ParamPricingDomesticInput', { originAreaId: +tarif.dari.dataset.id, destinationAreaId: +tarif.ke.dataset.id, weight: kg, length: +tarif.panjang.value, width: +tarif.lebar.value, height: +tarif.tinggi.value, itemValue: 100000, validToOrder: true }, '{ edges { node { logistic { name } rate { name } minDay maxDay totalPrice } } }').then(function (r) {
+        tarifIni = (r && r.edges || []).map(function (x) { return x.node; });
+        if (!tarifIni.length) { hasilTarif.innerHTML = '<p class="peringatan" role="status">No rates for this route yet. Try another nearby location.</p>'; return; }
+        hasilTarif.innerHTML = '<div class="tarif-atas"><h3 tabindex="-1">' + tarifIni.length + ' rates found' + ketContoh + '</h3><fieldset class="isian"><legend class="sr">Sort</legend><div class="pil"><label><input type="radio" name="urut" value="murah" checked>Cheapest</label><label><input type="radio" name="urut" value="cepat">Fastest</label></div></fieldset></div>' +
+          '<table class="tabel tumpuk"><thead><tr><th scope="col">Courier</th><th scope="col">Service</th><th scope="col">Estimated delivery</th><th scope="col">Rate</th></tr></thead><tbody id="tarif-isi"></tbody></table><div class="baris"><button class="btn btn-garis" type="button" id="tarif-semua">Show all</button><button class="btn btn-garis" type="button" id="tarif-wa">Ask about business rates</button></div><p class="kecil">Time counts from when the courier picks up the parcel.</p>';
+        $('#tarif-wa').dataset.wa = 'I’d like business rates for a ' + angka(kg) + ' kg shipment from ' + tarif.dari.value + ' to ' + tarif.ke.value + '.';
+        gambarTarif('murah'); $('h3', hasilTarif).focus({ preventScroll: true }); hasilTarif.scrollIntoView({ block: 'nearest' });
+      }).catch(function (e) { hasilTarif.innerHTML = '<p class="peringatan" role="alert">' + esc(alasan(e)) + '</p>'; }).then(function () { sibukTarif = false; });
+    });
   }
 })();
