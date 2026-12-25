@@ -151,9 +151,9 @@
     new IntersectionObserver(function (e) { tampak = e[0].isIntersecting; atur(); }).observe(muka);
   });
 
-  /* ---------- kepala transparan di atas film ---------- */
-  var atasFilm = $('.perjalanan') || muka;
-  if (atasFilm) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(atasFilm);
+  /* ---------- kepala transparan hanya di paling atas, supaya teks tidak lewat di belakang menu ---------- */
+  var kepala = function () { $('.top').classList.toggle('padat', scrollY > 8); };
+  addEventListener('scroll', kepala, { passive: true }); kepala();
 
   /* ---------- kaki: grup tautan terlipat di hp ---------- */
   var sempit = matchMedia('(max-width:899px)'), lipatKaki = function () {
