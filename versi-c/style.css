@@ -567,6 +567,8 @@ dialog .baris .btn{flex:0 1 auto}
 .paket{display:grid;gap:20px;border:1px solid var(--garis);padding:clamp(18px,3vw,36px);margin-bottom:24px}
 .paket h3{font-size:var(--t-3)}
 .paket.ok{background:var(--hijau-muda)}.paket.awas{background:var(--kuning-muda)}
+.orang{display:grid;gap:12px 24px}.orang dt{font-size:var(--t-kecil)}.orang dd{margin:0;font-weight:650;overflow-wrap:anywhere}
+@media(min-width:700px){.orang{grid-template-columns:auto 1fr 1fr}}
 .riwayat li{display:grid;grid-template-columns:130px 1fr;gap:4px 18px;padding:12px 0;border-top:1px solid var(--garis-form)}
 @media(max-width:500px){.riwayat li{grid-template-columns:1fr}}
 

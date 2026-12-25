@@ -392,7 +392,7 @@
     logisticRefSuggestion: function (p) { return p.referenceNo.reduce(function (a, n) { return a.concat(RIWAYAT[n] ? RIWAYAT[n][0] : []); }, []); },
     trackingDirect: function (p) {
       return p.referenceNo.filter(function (n) { return RIWAYAT[n] && RIWAYAT[n][0][0] === p.logisticId; }).map(function (n) {
-        return { referenceNo: n, logistic: { id: p.logisticId }, details: RIWAYAT[n].slice(1).map(function (r) { return { datetime: r[0], shipperStatus: { name: r[1] }, logisticStatus: { description: r[2] } }; }) };
+        return { referenceNo: n, logistic: { id: p.logisticId }, shipmentDate: RIWAYAT[n].slice(1).map(function (r) { return r[0]; }).sort()[0], consigner: { name: 'Toko Contoh', address: 'Jakarta' }, consignee: { name: 'Penerima Contoh', address: 'Makassar' }, details: RIWAYAT[n].slice(1).map(function (r) { return { datetime: r[0], shipperStatus: { name: r[1] }, logisticStatus: { description: r[2] } }; }) };
       });
     },
     locationProjection: function (p) {
@@ -420,11 +420,13 @@
     var kartuPaket = function (d) {
       var r = d.details.slice().sort(function (a, b) { return new Date(b.datetime) - new Date(a.datetime); }).map(function (x) { return { t: waktu(x.datetime), s: x.shipperStatus && x.shipperStatus.name || '', k: x.logisticStatus && x.logisticStatus.description || '' }; });
       var s = r[0].s || r[0].k, kelas = /gagal|fail|tertahan|menunggu|pending|retur|batal|cancel/i.test(s) ? 'awas' : /diterima|terkirim|delivered/i.test(s) ? 'ok' : '';
-      return '<article class="paket ' + kelas + '"><div><p class="angka"><b>' + esc(d.referenceNo) + '</b>, ' + esc(d.logistic && KURIR[d.logistic.id] || d.logistic && d.logistic.name || '') + ketContoh + '</p><h3>' + esc(s) + '</h3><p>' + esc(r[0].s ? r[0].k : '') + '</p></div><ol class="riwayat">' +
+      var kirim = new Date(d.shipmentDate || NaN), orang = function (o) { return o && o.name ? [o.name, o.address].filter(Boolean).join(', ') : ''; };
+      var data = [['Tanggal kirim', isNaN(kirim) ? '' : kirim.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })], ['Pengirim', orang(d.consigner)], ['Penerima', orang(d.consignee)]].map(function (b) { return b[1] && '<div><dt>' + b[0] + '</dt><dd>' + esc(b[1]) + '</dd></div>'; }).join('');
+      return '<article class="paket ' + kelas + '"><div><p class="angka"><b>' + esc(d.referenceNo) + '</b>, ' + esc(d.logistic && KURIR[d.logistic.id] || d.logistic && d.logistic.name || '') + ketContoh + '</p><h3>' + esc(s) + '</h3><p>' + esc(r[0].s ? r[0].k : '') + '</p></div>' + (data ? '<dl class="orang">' + data + '</dl>' : '') + '<ol class="riwayat">' +
         r.map(function (x) { return '<li><time>' + x.t + '</time><span>' + esc(x.k || x.s) + '</span></li>'; }).join('') + '</ol></article>';
     };
     var lacak = function (daftar, id) {
-      return tanyaAman('trackingDirect', 'TrackingDirectInput', { logisticId: id, referenceNo: daftar }, '{ referenceNo logistic { id name } details { datetime shipperStatus { name } logisticStatus { description } } }').then(function (hasil) {
+      return tanyaAman('trackingDirect', 'TrackingDirectInput', { logisticId: id, referenceNo: daftar }, '{ referenceNo shipmentDate logistic { id name } consigner { name address } consignee { name address } details { datetime shipperStatus { name } logisticStatus { description } } }').then(function (hasil) {
         var ada = [].concat(hasil || []).filter(function (d) { return d && d.referenceNo && d.details && d.details.length; }), nomor = ada.map(function (d) { return d.referenceNo.toUpperCase(); });
         var tak = daftar.filter(function (n) { return nomor.indexOf(n) < 0; });
         if (tak.length) { if (kotakKurir.hidden) tawarkan([id]); kurir.value = id; }
