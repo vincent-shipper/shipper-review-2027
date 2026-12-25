@@ -1,14 +1,13 @@
 /* Film perjalanan di beranda. Tiap tahap satu klip pendek yang berputar sendiri; gulir mengatur zoom dan pergantian adegan. */
 (function () {
   var wadah = document.querySelector('.dunia'); if (!wadah) return;
-  var cakup = wadah.closest('.perjalanan'), bab = [].slice.call(document.querySelectorAll('.bab')), tombol = [].slice.call(document.querySelectorAll('.tahap a')), jeda = document.querySelector('.jeda');
-  var tenang = matchMedia('(prefers-reduced-motion:reduce)'), hp = matchMedia('(max-width:899px)').matches ? '-hp' : '', koneksi = navigator.connection || {};
-  var diam = tenang.matches || koneksi.saveData || /2g/.test(koneksi.effectiveType || '');
+  var cakup = wadah.closest('.perjalanan'), bab = [].slice.call(document.querySelectorAll('.bab')), tombol = [].slice.call(document.querySelectorAll('.tahap a'));
+  var tenang = matchMedia('(prefers-reduced-motion:reduce)'), hp = window.film.hp, diam = window.film.diam;
   var TUJUAN = { freight: 1, contract: 2, fulfillment: 3, enabler: 4, aggregator: 5, workshop: 7 };
   var s = 0, sMau = 0, pilih = null, pilihK = 0, terakhir = null, tampak = true, dijeda = false, aktif = -1, jalan = 0, akhir = 0, siap = document.readyState === 'complete';
   var jepit = function (x) { return Math.max(0, Math.min(1, x)); }, halus = function (x) { return x * x * (3 - 2 * x); };
 
-  var adegan = []; // 0..6 mengikuti bab, 7 hanya untuk pilihan Auto Pakde
+  var adegan = []; // 0..6 mengikuti bab, 7 hanya untuk pilihan Bengkel Armada
   for (var i = 0; i < 8; i++) {
     var el = i ? document.createElement('div') : wadah.querySelector('.adegan');
     if (i) { el.className = 'adegan'; wadah.appendChild(el); }
@@ -17,11 +16,7 @@
   var muat = function (a) {
     if (!a.foto) { a.foto = true; var g = new Image(); g.alt = ''; g.src = 'film/' + a.no + hp + '.webp'; a.el.appendChild(g); }
     if (a.video || diam || !siap) return;
-    var v = a.video = document.createElement('video');
-    v.muted = v.loop = v.playsInline = true; v.preload = 'auto';
-    v.innerHTML = (hp ? '' : '<source src="film/' + a.no + '.av1.mp4" type=\'video/mp4; codecs="av01.0.08M.08"\'>') + '<source src="film/' + a.no + hp + '.mp4" type="video/mp4">';
-    v.addEventListener('playing', function () { v.classList.add('main'); }, { once: true });
-    a.el.appendChild(v);
+    a.video = window.film.buat(a.no, a.el);
   };
 
   /* bukaan miring, meniru tiga garis di logo Shipper */
@@ -80,6 +75,6 @@
   document.addEventListener('visibilitychange', bangun);
   new IntersectionObserver(function (e) { tampak = e[0].isIntersecting; bangun(); }).observe(wadah);
   if (!siap) addEventListener('load', function () { siap = true; bangun(); }); // foto dan teks dulu, video menyusul
-  if (!diam) { jeda.hidden = false; jeda.addEventListener('click', function () { dijeda = !dijeda; jeda.setAttribute('aria-label', dijeda ? 'Putar video' : 'Jeda video'); jeda.classList.toggle('berhenti', dijeda); bangun(); }); }
+  if (!diam) window.film.tombol(function (h) { dijeda = h; bangun(); });
   baca();
 })();

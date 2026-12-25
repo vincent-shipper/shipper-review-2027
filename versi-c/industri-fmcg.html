@@ -13,7 +13,7 @@
 <script src="app.js" defer></script>
 <link rel="stylesheet" href="review.css">
 </head>
-<body class="dalam">
+<body class="dalam film">
 <a class="skip" href="#main">Langsung ke konten</a>
 <header class="top">
   <div class="wrap bar">
@@ -37,7 +37,7 @@
           <li><a href="index.html#layanan-freight">Freight Forwarding</a></li>
           <li><a href="index.html#layanan-enabler">E-Commerce Enabler</a></li>
           <li><a href="index.html#layanan-aggregator">Agregator Logistik</a></li>
-          <li><a href="index.html#layanan-workshop">Auto Pakde</a></li>
+          <li><a href="index.html#layanan-workshop">Bengkel Armada</a></li>
         </ul></div>
       </details>
       <a href="industri-fmcg.html">Industri FMCG</a>
@@ -50,22 +50,23 @@
   </div>
 </header>
 <main id="main">
-<section class="muka m-biru"><div class="wrap muka-isi">
-  <div><h1>Logistik FMCG dari gudang ke rak toko.</h1><p class="lede">Kelola stok per batch, distribusi nasional, dan penjualan online tanpa tertukar tanggal kedaluwarsanya.</p><button class="btn btn-merah btn-besar" type="button" data-wa="saya ingin membahas distribusi dan fulfillment produk FMCG.">Diskusi via WhatsApp</button></div>
-  <div><h2 style="font-size:1.4rem;margin-bottom:6px">Batch mana yang keluar dulu?</h2><p style="margin-bottom:16px">Dengan FEFO, yang paling dekat kedaluwarsa keluar lebih dulu, walau masuknya belakangan. Data contoh.</p>
-    <ol class="batch angka" id="batch"><li><b>B-2611</b><span>Kedaluwarsa 14 Mei 2027</span><span>Masuk 18 Jan 2027</span></li><li><b>B-2604</b><span>Kedaluwarsa 2 Jun 2027</span><span>Masuk 4 Jan 2027</span></li><li><b>B-2702</b><span>Kedaluwarsa 19 Jul 2027</span><span>Masuk 25 Jan 2027</span></li><li><b>B-2609</b><span>Kedaluwarsa 30 Agu 2027</span><span>Masuk 11 Jan 2027</span></li></ol>
-    <div class="baris" style="margin-top:16px"><button class="btn btn-garis" type="button" id="fefo">Keluarkan batch berikutnya</button><span id="fefo-status" role="status"></span></div></div>
-</div></section>
+<section class="muka-film" data-film="8">
+  <div class="muka-latar" aria-hidden="true"><picture><source media="(max-width:899px)" srcset="film/8-hp.webp" width="540" height="750"><img src="film/8.webp" width="1600" height="900" alt="" fetchpriority="high"></picture></div>
+  <div class="wrap muka-teks"><h1>Logistik FMCG dari gudang ke rak toko.</h1><div class="muka-aksi"><p class="lede">Kelola stok per batch, distribusi nasional, dan penjualan online tanpa tertukar tanggal kedaluwarsanya.</p><div class="baris"><button class="btn btn-merah btn-besar" type="button" data-wa="saya ingin membahas distribusi dan fulfillment produk FMCG.">Diskusi via WhatsApp</button></div></div></div>
+  <div class="muka-fakta"><div class="wrap"><ul><li><b>FEFO</b> batch terdekat kedaluwarsa keluar dulu</li><li><b>40+ kota</b> dengan fulfillment center</li><li><b>99,8%</b> akurasi stok</li></ul><button class="jeda" type="button" aria-label="Jeda video" hidden></button></div></div>
+</section>
+<section class="sec"><div class="wrap pisah"><div><h2>Batch mana yang keluar dulu?</h2><p class="lede" style="margin-block:16px 24px">Dengan FEFO, yang paling dekat kedaluwarsa keluar lebih dulu, walau masuknya belakangan. Data contoh.</p><div class="baris"><button class="btn btn-tinta" type="button" id="fefo">Keluarkan batch berikutnya</button><span id="fefo-status" role="status"></span></div></div><ol class="batch angka" id="batch"><li><b>B-2611</b><span>Kedaluwarsa 14 Mei 2027</span><span>Masuk 18 Jan 2027</span></li><li><b>B-2604</b><span>Kedaluwarsa 2 Jun 2027</span><span>Masuk 4 Jan 2027</span></li><li><b>B-2702</b><span>Kedaluwarsa 19 Jul 2027</span><span>Masuk 25 Jan 2027</span></li><li><b>B-2609</b><span>Kedaluwarsa 30 Agu 2027</span><span>Masuk 11 Jan 2027</span></li></ol></div></section>
 <section class="sec"><div class="wrap"><div class="sec-judul"><h2>Empat tantangan mengelola stok FMCG.</h2></div><ul class="rinci"><li><h3>Tanggal kedaluwarsa</h3><p>WMS mencatat setiap batch. Barang keluar dengan urutan FIFO atau FEFO.</p></li><li><h3>Ribuan SKU dan bundle promo</h3><p>Tim gudang menyiapkan karton campuran dan paket promosi.</p></li><li><h3>Lonjakan saat promo</h3><p>Pesanan dan stok dari semua channel terlihat di OMS dan WMS.</p></li><li><h3>Retur dari banyak channel</h3><p>Satu jaringan melayani modern trade, general trade, marketplace, dan konsumen.</p></li></ul></div></section>
 <section class="sec m-abu"><div class="wrap"><div class="sec-judul"><h2>Satu stok untuk empat channel.</h2></div><table class="tabel tumpuk"><thead><tr><th scope="col">Channel</th><th scope="col">Tujuan</th><th scope="col">Layanan</th></tr></thead><tbody><tr><th scope="row">Modern trade</th><td>Supermarket dan minimarket</td><td><a href="contract-logistics.html">Contract Logistics</a></td></tr><tr><th scope="row">General trade</th><td>Toko dan distributor</td><td><a href="contract-logistics.html">Contract Logistics</a></td></tr><tr><th scope="row">Marketplace</th><td>Pembeli di toko online</td><td><a href="fulfillment.html">Fulfillment</a></td></tr><tr><th scope="row">Langsung ke konsumen</th><td>Rumah pelanggan</td><td><a href="index.html#layanan-aggregator">Agregator Logistik</a></td></tr></tbody></table></div></section>
 <section class="sec"><div class="wrap"><div class="muka-isi"><h2>Transfer antar gudang Nabati 30% lebih cepat.</h2><div class="cerita-foto"><img src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/nabati-edited.jpg?w=1100&amp;ssl=1" width="1100" height="825" alt="Distribusi produk Nabati" loading="lazy"></div></div></div></section>
 <section class="kontak" id="kontak" aria-labelledby="kontak-h">
   <div class="wrap kontak-isi">
     <div>
-      <h2 id="kontak-h">Ceritakan kiriman Anda.</h2>
-      <p>Tim Sales akan bertanya soal produk, volume, dan lokasi. Perkiraan saja cukup.</p>
+      <h2 id="kontak-h">Ceritakan distribusi produk Anda.</h2>
+      <p>Tim Sales akan bertanya soal produk, channel, dan jangkauan distribusi. Perkiraan saja cukup.</p>
       <button class="btn btn-merah btn-besar" type="button" data-wa="saya ingin membahas distribusi dan fulfillment produk FMCG.">Mulai chat WhatsApp</button>
-      <p class="kecil">Kirim pesan untuk memulai konsultasi dengan tim kami.</p>
+      <h3>Yang membantu kami menjawab lebih cepat</h3>
+      <ul class="siapkan"><li>Produk, barang, atau armada yang perlu ditangani</li><li>Perkiraan volume per bulan atau per proyek</li><li>Lokasi dan kapan ingin mulai</li></ul>
     </div>
     <form class="formulir" id="lead" novalidate>
       <h3>Lebih suka dihubungi?</h3>
@@ -73,6 +74,7 @@
       <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" required></div>
       <div class="isian"><label for="perusahaan">Perusahaan</label><input id="perusahaan" name="perusahaan" autocomplete="organization" required></div>
       <div class="isian"><label for="telepon">Nomor WhatsApp</label><input id="telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 \-]{9,18}"></div>
+      <div class="isian"><label for="layanan-pilih">Layanan yang dibutuhkan</label><select id="layanan-pilih" name="layanan" data-awal=""><option value="">Belum yakin, butuh saran</option><option value="fulfillment">Fulfillment</option><option value="contract">Contract Logistics</option><option value="freight">Freight Forwarding</option><option value="enabler">E-Commerce Enabler</option><option value="aggregator">Agregator Logistik</option><option value="workshop">Bengkel Armada</option><option value="gabungan">Beberapa layanan</option></select></div>
       <div class="isian"><label for="butuh">Kebutuhan Anda (opsional)</label><textarea id="butuh" name="butuh" rows="3"></textarea></div>
       <button class="btn btn-tinta" type="submit">Minta dihubungi</button>
       <p class="status" role="status"></p>

@@ -54,6 +54,7 @@
   }
   var lead = $('#lead');
   if (lead) {
+    lead.layanan.value = lead.layanan.dataset.awal;
     lead.addEventListener('submit', function (e) {
       e.preventDefault();
       var buruk = $$('[required]', lead).filter(function (el) {
@@ -67,15 +68,41 @@
     lead.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) salah(e.target, ''); });
   }
 
+  /* ---------- video: foto dulu, video menyusul setelah halaman selesai dimuat ---------- */
+  var koneksi = navigator.connection || {}, hp = matchMedia('(max-width:899px)').matches ? '-hp' : '';
+  window.film = {
+    hp: hp, diam: tenang || koneksi.saveData || /2g/.test(koneksi.effectiveType || ''),
+    buat: function (no, el) {
+      var v = document.createElement('video');
+      v.muted = v.loop = v.playsInline = true; v.preload = 'auto';
+      v.innerHTML = (hp ? '' : '<source src="film/' + no + '.av1.mp4" type=\'video/mp4; codecs="av01.0.08M.08"\'>') + '<source src="film/' + no + hp + '.mp4" type="video/mp4">';
+      v.addEventListener('playing', function () { v.classList.add('main'); }, { once: true });
+      el.appendChild(v);
+      return v;
+    },
+    tombol: function (saat) {
+      var b = $('.jeda'), henti = false;
+      b.hidden = false;
+      b.addEventListener('click', function () { henti = !henti; b.setAttribute('aria-label', henti ? 'Putar video' : 'Jeda video'); b.classList.toggle('berhenti', henti); saat(henti); });
+    }
+  };
+  var muka = $('.muka-film');
+  if (muka && !window.film.diam) addEventListener('load', function () {
+    var v = window.film.buat(muka.dataset.film, $('.muka-latar', muka)), henti = false, tampak = true;
+    var atur = function () { if (tampak && !henti) v.play().catch(function () {}); else v.pause(); };
+    window.film.tombol(function (h) { henti = h; atur(); });
+    new IntersectionObserver(function (e) { tampak = e[0].isIntersecting; atur(); }).observe(muka);
+  });
+
   /* ---------- kepala transparan di atas film ---------- */
-  var perjalanan = $('.perjalanan');
-  if (perjalanan) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(perjalanan);
+  var atasFilm = $('.perjalanan') || muka;
+  if (atasFilm) new IntersectionObserver(function (e) { $('.top').classList.toggle('padat', !e[0].isIntersecting); }, { rootMargin: '-72px 0px 9999px 0px' }).observe(atasFilm);
 
   /* ---------- pencari solusi: aturan tetap, bukan AI ---------- */
   var LAYANAN = {
     freight: ['Freight Forwarding', '#layanan-freight'], contract: ['Contract Logistics', 'contract-logistics.html'],
     fulfillment: ['Fulfillment', 'fulfillment.html'], enabler: ['E-Commerce Enabler', '#layanan-enabler'],
-    aggregator: ['Agregator Logistik', '#layanan-aggregator'], workshop: ['Auto Pakde', '#layanan-workshop']
+    aggregator: ['Agregator Logistik', '#layanan-aggregator'], workshop: ['Bengkel Armada', '#layanan-workshop']
   };
   var PESANAN = ['Berapa pesanan per bulan?', ['Di bawah 1.000', '1.000 sampai 5.000', 'Di atas 5.000', 'Belum tahu']];
   var MASALAH = {
@@ -85,7 +112,7 @@
     distribusi: { j: 'Perlu kirim stok antarkota atau ke toko', c: 'contract', plus: 'fulfillment', k: 'Frekuensi kirim', u: ['Seberapa sering Anda mengirim?', ['Beberapa kali sebulan', 'Setiap minggu', 'Setiap hari', 'Belum tahu']], w: 'Truk, kereta, dan kapal digabung sesuai rute. Stok bisa singgah di gudang sebelum lanjut ke toko atau distributor.', s: ['Titik jemput dan tujuan', 'Jenis dan volume barang', 'Jadwal kirim'] },
     berat: { j: 'Angkut muatan berat atau proyek', c: 'contract', plus: 'freight', k: 'Berat muatan', u: ['Kira-kira berapa beratnya?', ['Di bawah 20 ton', '20 sampai 500 ton', 'Di atas 500 ton', 'Belum tahu']], w: 'Tim merancang rute, mengurus izin, dan memilih armada untuk alat berat, komoditas, atau material proyek.', s: ['Berat dan dimensi muatan', 'Akses jalan atau pelabuhan', 'Jadwal di lokasi proyek'] },
     impor: { j: 'Urus ekspor atau impor', c: 'freight', plus: 'contract', k: 'Muatan per kiriman', u: ['Berapa muatan per kiriman?', ['Kurang dari satu kontainer', '1 sampai 10 kontainer', 'Lebih dari 10 kontainer', 'Belum tahu']], w: 'Satu tim mengurus pengiriman internasional, bea cukai, bonded warehouse, dan pengiriman lanjutan di dalam negeri.', s: ['Negara asal atau tujuan', 'Jenis barang dan dokumennya', 'Volume per kiriman'] },
-    armada: { j: 'Armada butuh perawatan', c: 'workshop', plus: 'contract', k: 'Jumlah kendaraan', u: ['Berapa kendaraan Anda?', ['1 sampai 10', '11 sampai 50', 'Lebih dari 50', 'Belum tahu']], w: 'Auto Pakde menangani servis rutin, perbaikan, dan suku cadang, dari satu kendaraan sampai puluhan unit.', s: ['Jenis dan jumlah kendaraan', 'Lokasi armada', 'Jadwal servis terakhir'] }
+    armada: { j: 'Armada butuh perawatan', c: 'workshop', plus: 'contract', k: 'Jumlah kendaraan', u: ['Berapa kendaraan Anda?', ['1 sampai 10', '11 sampai 50', 'Lebih dari 50', 'Belum tahu']], w: 'Bengkel Armada menangani servis rutin, perbaikan, dan suku cadang, dari satu kendaraan sampai puluhan unit.', s: ['Jenis dan jumlah kendaraan', 'Lokasi armada', 'Jadwal servis terakhir'] }
   };
   var laci = $('#laci');
   if (laci) {
@@ -134,56 +161,107 @@
     });
   }
 
-  /* ---------- peta rute ---------- */
+  /* ---------- tab, boleh bersarang ---------- */
+  $$('[role=tablist]').forEach(function (daftar) {
+    var tabs = $$('[role=tab]', daftar);
+    var buka = function (n) {
+      tabs.forEach(function (t, i) {
+        t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')).hidden = i !== n;
+      });
+      daftar.style.setProperty('--n', n);
+      daftar.dispatchEvent(new Event('buka'));
+    };
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { buka(i); });
+      t.addEventListener('keydown', function (e) {
+        var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (n === undefined) return;
+        e.preventDefault(); n = (n + tabs.length) % tabs.length; buka(n); tabs[n].focus();
+      });
+    });
+  });
+  var panggung = $('.tek-panggung');
+  if (panggung) new IntersectionObserver(function (e, o) { if (e[0].isIntersecting) { panggung.classList.add('hidup'); o.disconnect(); } }, { threshold: .25 }).observe(panggung);
+
+  /* ---------- alat 1: rute dalam dan luar negeri ---------- */
   var KOTA = {
     Medan: [98.67, 3.59, 'Sumatra'], Padang: [100.35, -.95, 'Sumatra'], Palembang: [104.75, -2.98, 'Sumatra'], Jakarta: [106.85, -6.21, 'Jawa'], Bandung: [107.61, -6.92, 'Jawa'],
     Semarang: [110.42, -6.97, 'Jawa'], Surabaya: [112.75, -7.26, 'Jawa'], Denpasar: [115.22, -8.65, 'Bali'], Pontianak: [109.34, -.03, 'Kalimantan'], Balikpapan: [116.83, -1.27, 'Kalimantan'],
     Makassar: [119.43, -5.15, 'Sulawesi'], Manado: [124.84, 1.49, 'Sulawesi'], Ambon: [128.18, -3.7, 'Maluku'], Jayapura: [140.7, -2.53, 'Papua']
   };
+  /* Jalur luar negeri di profil perusahaan 2026: Tiongkok ke Asia Tenggara dan antarnegara Asia Tenggara. */
+  var LUAR = { Shenzhen: [114.06, 22.54], Shanghai: [121.47, 31.23], Singapura: [103.82, 1.35], 'Port Klang': [101.39, 3], Bangkok: [100.5, 13.75], 'Ho Chi Minh': [106.7, 10.78], Manila: [120.98, 14.6] };
+  var LANGKAH = {
+    dn: { paket: ['Kurir menjemput di {a}', 'Agregator Logistik memilih kurir', 'Paket dilacak sampai pintu'], stok: ['Truk menjemput di {a}', 'Contract Logistics mengatur {j}', 'Toko di {b} menerima stok'], berat: ['Survei rute dan izin', 'Contract Logistics mengangkut lewat {j}', 'Serah terima di lokasi {b}'] },
+    impor: { paket: ['Barang berangkat dari {a}', 'Freight Forwarding mengurus bea cukai', 'Fulfillment dan kurir mengantar ke pembeli'], stok: ['Kontainer berangkat dari {a}', 'Freight Forwarding mengurus bea cukai', 'Contract Logistics membawa stok ke {b}'], berat: ['Muatan berangkat dari {a}', 'Freight Forwarding mengurus izin dan bea cukai', 'Contract Logistics mengangkut ke lokasi {b}'] },
+    ekspor: { paket: ['Paket dijemput di {a}', 'Freight Forwarding menyiapkan dokumen', 'Barang dikirim ke {b}'], stok: ['Stok dijemput di {a}', 'Freight Forwarding mengurus ekspor', 'Kontainer tiba di {b}'], berat: ['Contract Logistics mengangkut dari {a}', 'Freight Forwarding mengurus izin ekspor', 'Muatan tiba di {b}'] }
+  };
   var rute = $('#rute-form');
   if (rute) {
-    var svg = $('.peta svg'), ns = 'http://www.w3.org/2000/svg', xy = function (k) { return [(KOTA[k][0] - 94.5) * 24, (6.4 - KOTA[k][1]) * 24]; };
-    ['dari', 'ke'].forEach(function (n, i) {
-      rute[n].innerHTML = Object.keys(KOTA).map(function (k) { return '<option' + (k === ['Jakarta', 'Makassar'][i] ? ' selected' : '') + '>' + k + '</option>'; }).join('');
-    });
-    var lapis = document.createElementNS(ns, 'g'); svg.append(lapis);
-    var hitungRute = function () {
+    var peta = $('.peta'), svg = $('svg', peta), ns = 'http://www.w3.org/2000/svg', SEMUA = Object.assign({}, KOTA, LUAR);
+    var xy = function (k) { return [(SEMUA[k][0] - 94.5) * 24, (6.4 - SEMUA[k][1]) * 24]; };
+    var lapis = document.createElementNS(ns, 'g'), kotak = null, gerak = 0; svg.append(lapis);
+    /* Pas-kan wilayah ke bentuk layar, lalu geser kamera ke sana. */
+    var kamera = function (luar, langsung) {
+      var r = svg.getBoundingClientRect(), rasio = r.width / r.height || 1.8, k = luar ? [-60, -640, 1240, 1075] : [-10, -20, 1141, 443];
+      if (!r.width) return;
+      var w = Math.max(k[2], k[3] * rasio), h = w / rasio, mau = [k[0] + k[2] / 2 - w / 2, k[1] + k[3] / 2 - h / 2, w, h], dari = kotak || mau, t0 = performance.now();
+      cancelAnimationFrame(gerak);
+      var langkah = function (t) {
+        var p = langsung || tenang ? 1 : Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - p, 4);
+        kotak = dari.map(function (v, i) { return v + (mau[i] - v) * e; });
+        svg.setAttribute('viewBox', kotak.join(' ')); svg.style.setProperty('--u', kotak[2] / r.width);
+        if (p < 1) gerak = requestAnimationFrame(langkah);
+      };
+      langkah(t0);
+    };
+    var pilihan = function (el, daftar, mau) {
+      el.innerHTML = Object.keys(daftar).map(function (k) { return '<option' + (k === mau ? ' selected' : '') + '>' + k + '</option>'; }).join('');
+    };
+    var arahLama = null;
+    var hitungRute = function (e) {
+      var arah = rute.arah.value, luar = arah !== 'dn';
+      if (arah !== arahLama) {
+        pilihan(rute.dari, arah === 'impor' ? LUAR : KOTA, arah === 'impor' ? 'Shenzhen' : 'Jakarta');
+        pilihan(rute.ke, arah === 'ekspor' ? LUAR : KOTA, arah === 'ekspor' ? 'Singapura' : arah === 'impor' ? 'Jakarta' : 'Makassar');
+        arahLama = arah; kamera(luar, !e);
+      }
       var a = rute.dari.value, b = rute.ke.value, jenis = rute.jenis.value, A = xy(a), B = xy(b);
-      var titik = Object.keys(KOTA).map(function (k) { var p = xy(k), on = k === a || k === b; return '<circle class="titik' + (on ? ' on' : '') + '" cx="' + p[0] + '" cy="' + p[1] + '" r="' + (on ? 11 : 5) + '"/>'; }).join('');
+      var titik = Object.keys(luar ? SEMUA : KOTA).map(function (k) { var p = xy(k), on = k === a || k === b; return '<circle class="titik' + (on ? ' on' : '') + '" cx="' + p[0] + '" cy="' + p[1] + '"/>'; }).join('');
       if (a === b) {
         lapis.innerHTML = titik;
         $('#rute-hasil').innerHTML = '<h3>Pengiriman dalam ' + a + '</h3><p>Pilih kota tujuan lain untuk melihat rute antarkota.</p>'; return;
       }
-      var mx = (A[0] + B[0]) / 2, my = Math.max(20, Math.min(A[1], B[1]) - Math.abs(A[0] - B[0]) * .22 - 14), d = 'M' + A + 'Q' + mx + ' ' + my + ' ' + B;
-      var tulis = function (k, p, q) { var kiri = p[0] < 60, kanan = p[0] > 1060; return '<text x="' + (kiri ? p[0] : p[0]) + '" y="' + (p[1] + (innerWidth < 700 ? 50 : 36)) + '" text-anchor="' + (kanan ? 'end' : kiri ? 'start' : p[0] < q[0] ? 'end' : 'start') + '">' + k + '</text>'; };
-      lapis.innerHTML = titik + '<path class="jalur" d="' + d + '" pathLength="1" stroke-dasharray="1"' + (tenang ? '' : ' stroke-dashoffset="1"') + '>' + (tenang ? '' : '<animate attributeName="stroke-dashoffset" to="0" dur="1.3s" fill="freeze" begin="indefinite" calcMode="spline" keyTimes="0;1" values="1;0" keySplines=".16 1 .3 1"/>') + '</path>' +
-        tulis(a, A, B) + tulis(b, B, A);
-      var an = $('animate', lapis); if (an) an.beginElement();
-      var r = Math.PI / 180, p = KOTA[a], q = KOTA[b], h = Math.pow(Math.sin((q[1] - p[1]) * r / 2), 2) + Math.cos(p[1] * r) * Math.cos(q[1] * r) * Math.pow(Math.sin((q[0] - p[0]) * r / 2), 2);
+      var dx = B[0] - A[0], dy = B[1] - A[1], sisi = dx < 0 ? 1 : -1, d = 'M' + A + 'Q' + ((A[0] + B[0]) / 2 - dy * .22 * sisi) + ' ' + ((A[1] + B[1]) / 2 + dx * .22 * sisi) + ' ' + B;
+      var tulis = function (k, p, q) { return '<text x="' + p[0] + '" y="' + p[1] + '" class="' + (p[0] > 1000 || p[0] < q[0] && p[0] > 120 ? 'kiri' : 'kanan') + '">' + k + '</text>'; };
+      lapis.innerHTML = titik + '<path class="jalur" d="' + d + '" pathLength="1"/>' + (tenang ? '' : '<circle class="jalan" style="offset-path:path(\'' + d + '\')"/>') + tulis(a, A, B) + tulis(b, B, A);
+      var r = Math.PI / 180, p = SEMUA[a], q = SEMUA[b], h = Math.pow(Math.sin((q[1] - p[1]) * r / 2), 2) + Math.cos(p[1] * r) * Math.cos(q[1] * r) * Math.pow(Math.sin((q[0] - p[0]) * r / 2), 2);
       var km = Math.round(12742 * Math.asin(Math.sqrt(h)) / 10) * 10;
-      var dekat = ['Sumatra', 'Jawa', 'Bali'], jalur = p[2] === q[2] ? 'jalur darat' : dekat.indexOf(p[2]) > -1 && dekat.indexOf(q[2]) > -1 ? 'jalur darat dan penyeberangan, atau laut' : 'gabungan darat dan laut';
-      var saran = jenis === 'paket' ? 'Agregator Logistik cocok untuk paket ke pembeli. Anda memilih kurir untuk tiap kiriman.' : jenis === 'stok' ? 'Contract Logistics bisa mengatur ' + jalur + '. Stok dapat singgah di gudang bila perlu.' : 'Contract Logistics mulai dari survei rute, izin, dan pilihan armada, lalu mengatur ' + jalur + '.';
-      $('#rute-hasil').innerHTML = '<h3>' + a + ' ke ' + b + ', sekitar ' + angka(km) + ' km</h3><p>' + saran + '</p><p class="kecil">Jarak garis lurus. Jadwal dan ketersediaan rute perlu dipastikan tim Shipper.</p>';
-      $('#rute-wa').dataset.wa = 'saya ingin mengirim ' + { paket: 'paket', stok: 'stok atau barang dagangan', berat: 'muatan berat' }[jenis] + ' dari ' + a + ' ke ' + b + '. Bisa dibantu?';
+      var dekat = ['Sumatra', 'Jawa', 'Bali'], jalur = p[2] === q[2] ? 'jalur darat' : dekat.indexOf(p[2]) > -1 && dekat.indexOf(q[2]) > -1 ? 'darat dan penyeberangan' : 'darat dan laut';
+      $('#rute-hasil').innerHTML = '<h3>' + a + ' ke ' + b + '<span class="angka">sekitar ' + angka(km) + ' km</span></h3><ol class="langkah">' + LANGKAH[arah][jenis].map(function (t) { return '<li>' + t.replace('{a}', a).replace('{b}', b).replace('{j}', jalur) + '</li>'; }).join('') + '</ol><p class="kecil">Jarak garis lurus. ' + (luar ? 'Negara Anda tidak ada di daftar? Tanyakan ke tim kami.' : 'Jadwal dan ketersediaan rute dipastikan tim Shipper.') + '</p>';
+      $('#rute-wa').dataset.wa = 'saya ingin ' + { dn: 'mengirim ', impor: 'mengimpor ', ekspor: 'mengekspor ' }[arah] + { paket: 'paket', stok: 'stok atau barang dagangan', berat: 'muatan berat' }[jenis] + ' dari ' + a + ' ke ' + b + '. Bisa dibantu?';
     };
     rute.addEventListener('change', hitungRute); hitungRute();
+    new ResizeObserver(function () { kamera(arahLama !== 'dn', true); }).observe(peta);
   }
 
-  /* ---------- satu pesanan, empat sistem ---------- */
-  var tabs = $$('[role=tab]');
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { buka(i); });
-    t.addEventListener('keydown', function (e) {
-      var n = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
-      if (n === undefined) return;
-      e.preventDefault(); n = (n + tabs.length) % tabs.length; buka(n); tabs[n].focus();
-    });
-  });
-  function buka(n) {
-    tabs.forEach(function (t, i) {
-      t.setAttribute('aria-selected', String(i === n)); t.tabIndex = i === n ? 0 : -1;
-      $('#' + t.getAttribute('aria-controls')).hidden = i !== n;
-    });
+  /* ---------- alat 3: tim jualan online ---------- */
+  var jual = $('#jual-form');
+  if (jual) {
+    var TUGAS = {
+      toko: ['Kelola toko', ['Katalog, harga, dan promo diperbarui', 'Chat pembeli dijawab tim customer service', 'Kesehatan toko dipantau'], 'Satu tim', 'untuk semua channel'],
+      live: ['Live shopping', ['Host dan studio disiapkan', 'Naskah dan produk unggulan dipilih', 'Hasil tiap sesi dilaporkan'], '1.000+', 'sesi live per bulan dari 30+ studio'],
+      affiliate: ['Affiliate', ['Kreator dipilih sesuai produk', 'Sampel dikirim dari gudang', 'Komisi dan penjualan dipantau'], '1.000+', 'kreator terkurasi'],
+      iklan: ['Iklan', ['Budget dibagi per channel', 'Materi iklan dibuat dan diuji', 'Biaya per pesanan dibandingkan'], 'Harian', 'penyesuaian iklan di tiap channel']
+    };
+    var susunTim = function () {
+      var kanal = $$('[name=kanal]:checked', jual), t = TUGAS[jual.tugas.value], nama = kanal.map(function (k) { return k.parentNode.textContent.trim(); });
+      $('#jual-kanal').innerHTML = kanal.length ? kanal.map(function (k, i) { return '<li><img src="' + $('img', k.parentNode).getAttribute('src') + '" width="28" height="28" alt="">' + nama[i] + '</li>'; }).join('') : '<li>Belum ada channel. Tim kami bisa membantu membukanya.</li>';
+      $('#jual-hasil').innerHTML = '<h3>' + t[0] + '</h3><ul class="siapkan">' + t[1].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul><p class="dampak"><b>' + t[2] + '</b> ' + t[3] + '</p>';
+      $('#jual-wa').dataset.wa = 'saya ingin dibantu soal ' + t[0].toLowerCase() + (nama.length ? ' di ' + nama.join(', ') : ' dan belum punya channel online') + '.';
+    };
+    jual.addEventListener('change', susunTim); susunTim();
   }
 
   /* ---------- kalkulator: SEMUA TARIF CONTOH, ganti sebelum dipakai ---------- */
@@ -198,14 +276,19 @@
   }
   console.assert(Math.round(hitung({ pesanan: 1000, isi: 2, stok: 4000, ukuran: 'sedang' }, TARIF).total) === 10470000, 'Rumus kalkulator berubah');
 
-  var teaser = $('#teaser');
-  if (teaser) {
+  /* alat 2: biaya gudang, dipakai di beranda dan halaman fulfillment */
+  var biaya = $('#biaya');
+  if (biaya) {
+    var BAGIAN = [['Pick & pack', 'ambil'], ['Kemasan', 'kemas'], ['Terima barang', 'terima'], ['Simpan', 'simpan']];
     var geser = function () {
-      var n = +teaser.value, r = hitung({ pesanan: n, isi: 1, stok: n * 2, ukuran: 'kecil' }, TARIF);
-      $('#teaser-n').textContent = angka(n); $('#teaser-rp').textContent = rp(r.per); $('#teaser-link').href = 'kalkulator.html?pesanan=' + n;
-      teaser.setAttribute('aria-valuetext', angka(n) + ' pesanan per bulan');
+      var n = +$('#b-geser').value, u = $('[name=b-ukuran]:checked', biaya).value, r = hitung({ pesanan: n, isi: 1, stok: n * 2, ukuran: u }, TARIF);
+      $('#b-n').textContent = angka(n); $('#b-rp').textContent = rp(r.per); $('#b-link').href = 'kalkulator.html?pesanan=' + n;
+      $('#b-geser').setAttribute('aria-valuetext', angka(n) + ' pesanan per bulan');
+      $$('#b-susun i').forEach(function (el, i) { el.style.flexGrow = r[BAGIAN[i][1]] / r.total; });
+      $('#b-isi').innerHTML = BAGIAN.map(function (b) { return '<div><dt>' + esc(b[0]) + '</dt><dd>' + rp(r[b[1]] / n) + '</dd></div>'; }).join('') + '<div><dt>Total per bulan</dt><dd>' + rp(r.total) + '</dd></div>';
+      $('#b-wa').dataset.wa = 'saya ingin tahu biaya fulfillment untuk sekitar ' + angka(n) + ' pesanan per bulan, barang ukuran ' + u + '.';
     };
-    teaser.addEventListener('input', geser); geser();
+    biaya.addEventListener('input', geser); geser();
   }
   var kalk = $('#kalk');
   if (kalk) {

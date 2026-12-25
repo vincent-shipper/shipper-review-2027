@@ -37,7 +37,7 @@
           <li><a href="index.html#layanan-freight">Freight Forwarding</a></li>
           <li><a href="index.html#layanan-enabler">E-Commerce Enabler</a></li>
           <li><a href="index.html#layanan-aggregator">Agregator Logistik</a></li>
-          <li><a href="index.html#layanan-workshop">Auto Pakde</a></li>
+          <li><a href="index.html#layanan-workshop">Bengkel Armada</a></li>
         </ul></div>
       </details>
       <a href="industri-fmcg.html">Industri FMCG</a>
@@ -73,10 +73,11 @@
 <section class="kontak" id="kontak" aria-labelledby="kontak-h">
   <div class="wrap kontak-isi">
     <div>
-      <h2 id="kontak-h">Ceritakan kiriman Anda.</h2>
-      <p>Tim Sales akan bertanya soal produk, volume, dan lokasi. Perkiraan saja cukup.</p>
+      <h2 id="kontak-h">Ceritakan kebutuhan logistik Anda.</h2>
+      <p>Dari satu gudang sampai proyek lintas pulau, tim Sales akan membantu menentukan layanan yang cocok.</p>
       <button class="btn btn-merah btn-besar" type="button" data-wa="saya sudah membaca panduan biaya dan ingin tahu perkiraan untuk bisnis kami.">Mulai chat WhatsApp</button>
-      <p class="kecil">Kirim pesan untuk memulai konsultasi dengan tim kami.</p>
+      <h3>Yang membantu kami menjawab lebih cepat</h3>
+      <ul class="siapkan"><li>Produk, barang, atau armada yang perlu ditangani</li><li>Perkiraan volume per bulan atau per proyek</li><li>Lokasi dan kapan ingin mulai</li></ul>
     </div>
     <form class="formulir" id="lead" novalidate>
       <h3>Lebih suka dihubungi?</h3>
@@ -84,6 +85,7 @@
       <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" required></div>
       <div class="isian"><label for="perusahaan">Perusahaan</label><input id="perusahaan" name="perusahaan" autocomplete="organization" required></div>
       <div class="isian"><label for="telepon">Nomor WhatsApp</label><input id="telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 \-]{9,18}"></div>
+      <div class="isian"><label for="layanan-pilih">Layanan yang dibutuhkan</label><select id="layanan-pilih" name="layanan" data-awal=""><option value="">Belum yakin, butuh saran</option><option value="fulfillment">Fulfillment</option><option value="contract">Contract Logistics</option><option value="freight">Freight Forwarding</option><option value="enabler">E-Commerce Enabler</option><option value="aggregator">Agregator Logistik</option><option value="workshop">Bengkel Armada</option><option value="gabungan">Beberapa layanan</option></select></div>
       <div class="isian"><label for="butuh">Kebutuhan Anda (opsional)</label><textarea id="butuh" name="butuh" rows="3"></textarea></div>
       <button class="btn btn-tinta" type="submit">Minta dihubungi</button>
       <p class="status" role="status"></p>

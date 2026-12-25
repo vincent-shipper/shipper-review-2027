@@ -13,7 +13,7 @@
 <script src="app.js" defer></script>
 <link rel="stylesheet" href="review.css">
 </head>
-<body class="dalam">
+<body class="dalam film">
 <a class="skip" href="#main">Langsung ke konten</a>
 <header class="top">
   <div class="wrap bar">
@@ -37,7 +37,7 @@
           <li><a href="index.html#layanan-freight">Freight Forwarding</a></li>
           <li><a href="index.html#layanan-enabler">E-Commerce Enabler</a></li>
           <li><a href="index.html#layanan-aggregator">Agregator Logistik</a></li>
-          <li><a href="index.html#layanan-workshop">Auto Pakde</a></li>
+          <li><a href="index.html#layanan-workshop">Bengkel Armada</a></li>
         </ul></div>
       </details>
       <a href="industri-fmcg.html">Industri FMCG</a>
@@ -50,10 +50,11 @@
   </div>
 </header>
 <main id="main">
-<section class="muka m-biru"><div class="wrap muka-isi">
-  <div><h1>Contract logistics dari pabrik sampai lokasi proyek.</h1><p class="lede">Darat, laut, dan kereta dalam satu kontrak, untuk distribusi rutin maupun muatan berat.</p><div class="baris"><button class="btn btn-merah btn-besar" type="button" data-wa="saya ingin membahas muatan dan rute untuk Contract Logistics.">Bahas muatan via WhatsApp</button><a class="btn btn-garis btn-besar" href="index.html#rute">Coba peta rute</a></div></div>
-  <img class="muka-foto" src="img/contract.jpg" width="1200" height="801" alt="Armada truk, van, dan motor di gudang Shipper">
-</div></section>
+<section class="muka-film" data-film="2">
+  <div class="muka-latar" aria-hidden="true"><picture><source media="(max-width:899px)" srcset="film/2-hp.webp" width="540" height="750"><img src="film/2.webp" width="1600" height="900" alt="" fetchpriority="high"></picture></div>
+  <div class="wrap muka-teks"><h1>Contract logistics dari pabrik sampai lokasi proyek.</h1><div class="muka-aksi"><p class="lede">Fuso, tronton, trailer log, sampai lowbed. Darat, laut, dan kereta dalam satu kontrak.</p><div class="baris"><button class="btn btn-merah btn-besar" type="button" data-wa="saya ingin membahas muatan dan rute untuk Contract Logistics.">Bahas muatan</button><a class="btn btn-garis btn-besar" href="index.html#alat">Coba peta rute</a></div></div></div>
+  <div class="muka-fakta"><div class="wrap"><ul><li><b>5.000+</b> perjalanan line haul per bulan</li><li><b>3 jalur</b> darat, laut, dan kereta</li><li><b>GPS</b> untuk memantau rute domestik</li></ul><button class="jeda" type="button" aria-label="Jeda video" hidden></button></div></div>
+</section>
 <section class="sec m-abu" id="muatan"><div class="wrap"><div class="sec-judul"><h2>Muatan yang kami angkut.</h2></div><p class="besar-angka" style="line-height:1.2">Batu bara. Nikel. Kayu log. Alat berat. Material konstruksi.</p><p class="lede" style="margin-top:22px">Shipper juga menangani pengiriman B2B rutin dan distribusi nasional.</p></div></section>
 <section class="sec"><div class="wrap"><div class="sec-judul"><h2>Mulai dari rute, baru armada.</h2></div><ol class="rak"><li><h3>Pahami muatan</h3><p>Barang, lokasi, jadwal, dan target layanan disepakati.</p></li><li><h3>Rancang rute</h3><p>Darat, laut, dan kereta digabung sesuai akses lokasi.</p></li><li><h3>Atur armada</h3><p>Pakai armada khusus sesuai kontrak atau pesan saat perlu.</p></li><li><h3>Pantau jalan</h3><p>Perjalanan truk dan kargo dilacak lewat TMS.</p></li><li><h3>Serah terima</h3><p>Kedatangan dikoordinasikan dengan tim di lokasi.</p></li></ol></div></section>
 <img class="foto" src="https://i0.wp.com/shipper.id/wp-content/uploads/2025/12/why-contract-logistics-2.jpg?w=1800&amp;ssl=1" width="1800" height="771" alt="Alat berat di lokasi proyek" loading="lazy">
@@ -63,10 +64,11 @@
 <section class="kontak" id="kontak" aria-labelledby="kontak-h">
   <div class="wrap kontak-isi">
     <div>
-      <h2 id="kontak-h">Ceritakan kiriman Anda.</h2>
-      <p>Tim Sales akan bertanya soal produk, volume, dan lokasi. Perkiraan saja cukup.</p>
+      <h2 id="kontak-h">Ceritakan muatan Anda.</h2>
+      <p>Tim Sales akan bertanya soal muatan, rute, dan jadwal. Perkiraan saja cukup.</p>
       <button class="btn btn-merah btn-besar" type="button" data-wa="saya ingin membahas muatan dan rute untuk Contract Logistics.">Mulai chat WhatsApp</button>
-      <p class="kecil">Kirim pesan untuk memulai konsultasi dengan tim kami.</p>
+      <h3>Yang membantu kami menjawab lebih cepat</h3>
+      <ul class="siapkan"><li>Produk, barang, atau armada yang perlu ditangani</li><li>Perkiraan volume per bulan atau per proyek</li><li>Lokasi dan kapan ingin mulai</li></ul>
     </div>
     <form class="formulir" id="lead" novalidate>
       <h3>Lebih suka dihubungi?</h3>
@@ -74,6 +76,7 @@
       <div class="isian"><label for="nama">Nama</label><input id="nama" name="nama" autocomplete="name" required></div>
       <div class="isian"><label for="perusahaan">Perusahaan</label><input id="perusahaan" name="perusahaan" autocomplete="organization" required></div>
       <div class="isian"><label for="telepon">Nomor WhatsApp</label><input id="telepon" name="telepon" type="tel" inputmode="tel" autocomplete="tel" required pattern="[+0-9 \-]{9,18}"></div>
+      <div class="isian"><label for="layanan-pilih">Layanan yang dibutuhkan</label><select id="layanan-pilih" name="layanan" data-awal="contract"><option value="">Belum yakin, butuh saran</option><option value="fulfillment">Fulfillment</option><option value="contract">Contract Logistics</option><option value="freight">Freight Forwarding</option><option value="enabler">E-Commerce Enabler</option><option value="aggregator">Agregator Logistik</option><option value="workshop">Bengkel Armada</option><option value="gabungan">Beberapa layanan</option></select></div>
       <div class="isian"><label for="butuh">Kebutuhan Anda (opsional)</label><textarea id="butuh" name="butuh" rows="3"></textarea></div>
       <button class="btn btn-tinta" type="submit">Minta dihubungi</button>
       <p class="status" role="status"></p>
