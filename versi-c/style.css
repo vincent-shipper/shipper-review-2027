@@ -531,6 +531,14 @@ dialog .baris .btn{flex:0 1 auto}
 .kurir-baris img{height:44px;filter:none}.media-baris img{filter:grayscale(1)}
 .lokasi{display:grid;gap:28px 40px}
 @media(min-width:900px){.lokasi{grid-template-columns:1.4fr 1fr 1fr}}
+.lokasi .baris{margin-top:16px}
+.sertifikat{border-top:1px solid var(--garis);padding-block:clamp(28px,3vw,40px)}.sertifikat .wrap{display:grid;gap:22px 48px;align-items:center}
+.sertifikat h2{font-size:var(--t-4)}.sertifikat ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:20px 24px}
+.sertifikat li{display:flex;gap:12px;align-items:center;line-height:1.35}.sertifikat img{filter:brightness(0);opacity:.78}.sertifikat b,.sertifikat span{display:block}.sertifikat span{color:var(--tinta-2);font-size:var(--t-kecil)}
+@media(min-width:1240px){.sertifikat ul{grid-template-columns:repeat(5,auto);justify-content:space-between}}
+.testimoni{display:grid;gap:36px 40px}.testimoni figure{margin:0;padding-top:20px;border-top:1px solid var(--garis)}.testimoni figcaption{margin-top:16px}.testimoni b,.testimoni span{display:block}.testimoni span{color:var(--tinta-2)}
+@media(min-width:900px){.testimoni{grid-template-columns:repeat(3,1fr)}}
+.lencana img{height:132px;width:auto;margin-bottom:20px;mix-blend-mode:multiply}.lencana .siapkan{margin-top:18px}.lencana p{margin-top:8px}
 .lokasi img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}.lokasi p{margin-top:8px}
 .tulisan li{display:grid;gap:0 32px;padding:9px 0;border-top:1px solid var(--garis)}.tulisan time{padding-top:9px}.tulisan a{padding-block:9px;font-weight:650;font-size:var(--t-lede)}.tulisan time{color:var(--tinta-2)}
 @media(min-width:800px){.tulisan li{grid-template-columns:170px 1fr;align-items:baseline}}

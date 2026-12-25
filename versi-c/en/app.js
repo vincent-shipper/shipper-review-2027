@@ -280,8 +280,8 @@
   if (jual) {
     var TUGAS = {
       toko: ['Store management', ['Catalog, prices, and promos are kept up to date', 'Customer service answers buyer chats', 'Store health is monitored'], 'One team', 'for every channel'],
-      live: ['Live shopping', ['Hosts and studio are prepared', 'Scripts and hero products are chosen', 'Results are reported for each session'], '1,000+', 'live sessions a month from 30+ studios'],
-      affiliate: ['Affiliates', ['Creators are matched to the product', 'Samples ship from the warehouse', 'Commissions and sales are tracked'], '1,000+', 'curated creators'],
+      live: ['Live shopping', ['Hosts and studio are prepared', 'Scripts and hero products are chosen', 'Results are reported for each session'], '#1', 'GMV, TikTok Shop Partner Thailand, June 2025'],
+      affiliate: ['Affiliates', ['Creators are matched to the product', 'Samples ship from the warehouse', 'Commissions and sales are tracked'], 'Top 3', 'content GMV, TikTok Shop Partner Thailand'],
       iklan: ['Ads', ['Budget is split by channel', 'Ad creatives are made and tested', 'Cost per order is compared'], 'Daily', 'ad adjustments on each channel']
     };
     var susunTim = function () {
