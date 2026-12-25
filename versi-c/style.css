@@ -74,7 +74,7 @@ button,input,select,textarea{font:inherit;color:inherit}
   #nav>a:hover,#nav summary:hover,#nav details[open]>summary{background:none}
   .drop{padding:8px 0 16px}
 }
-@media(max-width:420px){.bar{gap:6px}.logo img{width:98px}.bar .btn{padding-inline:12px}.burger{padding:0 6px}}
+@media(max-width:480px){.bar{gap:6px}.logo{padding-right:4px}.logo img{width:98px}.bar .btn{padding-inline:8px;font-size:var(--t-kecil)}.burger{padding:0 2px;font-size:var(--t-kecil)}}
 @media(max-width:359px){.logo img{min-width:80px}.bar{gap:4px}.bar .btn{padding-inline:7px;font-size:var(--t-kecil)}.burger{padding-inline:2px;font-size:var(--t-kecil)}}
 
 
@@ -91,7 +91,7 @@ body:has(.perjalanan[data-bab="6"]) .top{background:var(--gelap)}
 .dunia::after{content:"";position:absolute;inset:0;z-index:4;background:linear-gradient(90deg,color-mix(in srgb,var(--gelap-2) 94%,transparent),color-mix(in srgb,var(--gelap-2) 82%,transparent) 26%,color-mix(in srgb,var(--gelap-2) 45%,transparent) 42%,transparent 62%)}
 .bab{position:relative;height:210vh;scroll-margin-top:-50vh}
 .bab-awal{height:150vh;scroll-margin-top:0}
-.bab-isi{position:sticky;top:0;min-height:100vh;display:flex;align-items:center;padding-block:96px 120px}
+.bab-isi{position:sticky;top:0;min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:96px 120px}
 .bab-teks{max-width:560px}
 .bab h1{font-size:var(--t-1);line-height:1.04}
 .bab h2{font-size:var(--t-2);line-height:1.05}
@@ -120,7 +120,8 @@ body:has(.perjalanan[data-bab="6"]) .top{background:var(--gelap)}
   .tahap a:not([aria-current]){font-size:0}
   .tahap ol{display:flex}.tahap li{flex:1}.tahap li:has([aria-current]){flex:none;padding-inline:10px}
 }
-@media(max-width:899px){.perjalanan[data-bab="6"] .tahap{visibility:hidden}}
+@media(max-width:899px){.perjalanan[data-bab="6"] .tahap,.perjalanan[data-bab="0"] .tahap ol{visibility:hidden}}
+@media(max-width:480px){.bab-awal .bab-isi{padding-top:84px}.bab-awal .lede{margin-block:16px 22px}.bab-awal .btn{flex:1 1 100%;min-height:54px}}
 @media(prefers-reduced-motion:no-preference){html:has(.beranda){scroll-behavior:smooth}}
 .laci{display:flex;flex-direction:column;background:var(--putih);color:var(--tinta);padding:clamp(20px,2.8vw,40px)}
 .laci h2{font-size:var(--t-4);outline:0}
@@ -348,6 +349,7 @@ blockquote{margin:0;max-width:52ch}
 .skala{background:var(--gelap);color:var(--redup)}
 .skala p.besar{font:500 var(--t-3)/1.25 var(--b);max-width:none;letter-spacing:-.02em}
 .skala p.besar b{font-weight:700;color:var(--putih);white-space:nowrap}
+@media(max-width:480px){.skala p.besar b{white-space:normal}}
 .skala .kecil{margin-top:20px}
 
 /* kalkulator */
@@ -448,6 +450,7 @@ dialog .baris .btn{flex:0 1 auto}
 .tabel th,.tabel td{padding:16px 18px 16px 0;border-top:1px solid var(--garis);text-align:left;vertical-align:top}
 .tabel thead th{border:0;font-weight:700}
 .tabel tbody th{font:700 var(--t-lede)/1.25 var(--b)}
+@media(max-width:359px){.tabel{font-size:var(--t-kecil)}.tabel th,.tabel td{padding-right:8px}.tabel tbody th{font-size:var(--t-kecil)}}
 .gulung{overflow-x:auto}
 @media(max-width:699px){.tabel.tumpuk thead{display:none}.tabel.tumpuk :is(tr,th,td){display:block}.tabel.tumpuk td{border:0;padding:0 0 12px}.tabel.tumpuk th{padding-bottom:6px}.tabel.tumpuk td[data-l]::before{content:attr(data-l) ": ";font-weight:700}}
 .rinci{display:grid;gap:0 56px}
