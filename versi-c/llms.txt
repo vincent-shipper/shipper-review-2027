@@ -1,0 +1,87 @@
+# Shipper
+
+> Pick your logistics problem and find the right service: fulfillment, contract logistics, freight forwarding, courier aggregation, and e-commerce enablement.
+
+Shipper (PT Shippindo Teknologi Logistik) is a logistics company in Jakarta, Indonesia, started in 2017. Every page exists in Indonesian (default) and English (addresses starting with /en/).
+
+## Services
+
+- [Fulfillment and Warehousing for Brands in Indonesia](https://shipper.id/en/services/fulfillment/): Let Shipper handle storage, pick & pack, and shipping. Ask about fulfillment pricing on WhatsApp or estimate it yourself.
+- [Contract Logistics in Indonesia](https://shipper.id/en/services/contract-logistics/): Road, sea, and rail transport, domestic freight forwarding, hauling, and project logistics under one contract.
+- [Import and Export Freight Forwarding in Indonesia](https://shipper.id/en/services/freight-forwarding/): Air and sea freight, customs, bonded warehousing, and onward delivery to your warehouse in one service.
+- [E-Commerce Enabler, Aloshop by Shipper](https://shipper.id/en/services/enabler/): Aloshop runs marketplace stores, live shopping, affiliates, and customer chat for brands in Indonesia and Southeast Asia.
+- [Logistics Aggregator: Many Couriers, One Dashboard](https://shipper.id/en/services/logistics-aggregator/): Compare rates, pick couriers automatically, manage COD, and track every shipment from one system or API.
+- [Fleet Workshop: Truck Service and Repair](https://shipper.id/en/services/workshop/): Scheduled service, inspection, engine repair, and spare parts for CDE, CDD, Fuso, tronton, and wingbox trucks.
+
+## Industries
+
+- [FMCG Fulfillment and Distribution in Indonesia](https://shipper.id/en/industries/fmcg/): Manage batches, nationwide distribution, and online sales with Shipper fulfillment and e-commerce enablement.
+- [Cosmetics and Skincare Fulfillment in Indonesia](https://shipper.id/en/industries/beauty/): Batch-level stock, campaign bundles, and skincare and cosmetics delivery across Indonesia.
+- [Fashion and Lifestyle Fulfillment in Indonesia](https://shipper.id/en/industries/fashion-lifestyle/): Manage sizes, colors, returns, and seasonal collections with one inventory for every channel.
+- [Household and Furniture Logistics](https://shipper.id/en/industries/household/): Warehousing and delivery for large, heavy, and fragile goods, from blenders to mattresses.
+- [Electronics Fulfillment and Distribution in Indonesia](https://shipper.id/en/industries/electronics/): Serial numbers, warehouse security, and warranty returns for high-value electronics.
+- [Hobby and Sports Goods Logistics](https://shipper.id/en/industries/hobby-sports/): Manage seasonal stock, large items, and mixed products for sports, toy, and stationery brands.
+- [Pharmaceutical and Medical Device Logistics](https://shipper.id/en/industries/pharmaceutical/): Batch and expiry tracking, with controlled-temperature options for medicines, OTC products, and medical devices.
+- [Spare Parts and Automotive Logistics](https://shipper.id/en/industries/automotive/): Spare parts warehousing, distribution, and warranty returns for workshops, stores, and online buyers.
+- [Industrial and Construction Logistics](https://shipper.id/en/industries/industrial-goods/): Warehousing, bonded storage, and pallet, full-truck, and container delivery for industry.
+- [Luxury and Premium Goods Logistics](https://shipper.id/en/industries/luxury/): Restricted storage, sealed packaging, and delivery by appointment for premium brands.
+
+## Company
+
+- [About Shipper](https://shipper.id/en/about-us/): Shipper has built a logistics network for businesses across Indonesia since 2017.
+- [News and Press Releases](https://shipper.id/en/newsroom/): Shipper press releases, media coverage, and press contacts.
+- [Blog](https://shipper.id/en/blog/): Guides to fulfillment, shipping, and online selling for businesses in Indonesia.
+- [Track Your Parcel and Shipment](https://shipper.id/en/tracking/): Track your Shipper parcel to see its status and history. Enter up to 10 tracking numbers at once.
+
+## Case studies
+
+- [Bata processes 1,000 orders a day and grew 60%](https://shipper.id/en/case-studies/bata/): Shipper took over Bata’s e-commerce warehouse, installed one WMS, and put stock and orders on a real-time dashboard.
+- [Bayer doubled its online sales in six months](https://shipper.id/en/case-studies/bayer/): Aloshop set up the stores, managed content and campaigns, then aligned stock and prices across every platform.
+- [Beko cut stock transfer time by 30%](https://shipper.id/en/case-studies/beko/): Shipper ran inter-warehouse transfers with more flexible routes, real-time tracking, and direct coordination with each warehouse.
+- [Berrybenka cut fulfillment costs by 20%](https://shipper.id/en/case-studies/berrybenka/): Storage, order processing, and delivery were combined in a Shipper shared warehouse running a real-time WMS.
+- [BTS Chocolate by Ralali: from factory to buyer](https://shipper.id/en/case-studies/bts/): Goods move from the factory to a Shipper fulfillment center, then orders from every channel are processed from one stock.
+- [Canon printer sales grew month after month](https://shipper.id/en/case-studies/canon-th/): Aloshop handled marketing strategy, product content, customer chat, after-sales, fulfillment, and delivery.
+- [Ecolab fulfillment takes 40% less time](https://shipper.id/en/case-studies/ecolab/): Shipper prepared a fulfillment center with special handling procedures and stock monitored in real time.
+- [Ekiwi reached a 99.9% fulfillment SLA](https://shipper.id/en/case-studies/ekiwi/): Ekiwi moved to a shared warehouse with ambient, chilled, and frozen rooms. The WMS tracks 35 SKUs in four categories.
+- [Electrolux moves stock between warehouses without delays](https://shipper.id/en/case-studies/electrolux/): Shipper set transfer schedules, tracked trucks in real time, and brought vendor management together.
+- [Enfagrow’s direct orders grew fourfold](https://shipper.id/en/case-studies/enfagrow/): Shipper runs the stores and campaigns, then processes orders from one controlled fulfillment center.
+- [Farmaku reached 99.7% order accuracy](https://shipper.id/en/case-studies/farmaku/): Shipper designed a fulfillment process for pharmaceuticals, with real-time stock tracking and safe handling.
+- [Zero production stops from late deliveries at Gesits](https://shipper.id/en/case-studies/gesits/): Shipper schedules pickups, plans routes, and tracks components all the way to the plant.
+- [Gree’s fulfillment cycle is 35% shorter](https://shipper.id/en/case-studies/gree/): Gree’s stock moved into Shipper’s fulfillment network, with space and workflows for large items.
+- [Halodoc’s failed deliveries fell 35%](https://shipper.id/en/case-studies/halodoc/): Shipper’s aggregator picks couriers by SLA, tidies up COD, and manages returns with real-time tracking.
+- [Kanmo Group completes orders 30% faster](https://shipper.id/en/case-studies/kanmo/): Stock for every brand is processed in one high-capacity fulfillment center with consistent packaging.
+- [Kopi Kenangan opened five warehouses in two weeks](https://shipper.id/en/case-studies/kopi-kenangan/): Shipper prepared five fulfillment centers outside Java with ambient, chilled, and frozen rooms, to ISO 22000 and halal standards.
+- [Koze processed 80,000 items in a month](https://shipper.id/en/case-studies/koze/): Koze uses Shipper’s WMS and dashboard. Stock on every marketplace is synced automatically.
+- [MamaSuka’s online GMV grew 18% a month](https://shipper.id/en/case-studies/mamasuka/): Aloshop runs campaigns, product content, and reporting on every marketplace.
+- [Aloshop manages more than 20 MAP brands](https://shipper.id/en/case-studies/map/): Aloshop centralized store operations, campaigns, content, and stock coordination for all brands.
+- [Matahari doubled its online order capacity](https://shipper.id/en/case-studies/matahari/): Aloshop manages campaigns, content, and marketplaces. Online stock is centralized in one fulfillment center.
+- [Mimpi Sleep moved its warehouses closer to buyers](https://shipper.id/en/case-studies/mimpi-sleep/): Shipper added fulfillment centers, including Legok and Surabaya, connected through one WMS.
+- [MySkinButBetter’s fulfillment cycle is 40% faster](https://shipper.id/en/case-studies/myskinbutbetter/): Stock moved to a fulfillment center near its main customers, with a cleaner warehouse flow and WMS.
+- [Nabati’s inter-warehouse transfers are 30% faster](https://shipper.id/en/case-studies/nabati/): Shipper manages transfer routes, vendor coordination, and live tracking for a nationwide distribution network.
+- [Nohara’s project lead times fell 35%](https://shipper.id/en/case-studies/nohara-alta/): Shipper runs the warehouse for heavy and special SKUs, with batch-level tracking.
+- [OGX online sales rose 15% in 90 days](https://shipper.id/en/case-studies/ogx/): Aloshop opened marketplace stores and ran campaigns, live streams, and chat sales.
+- [OKI Sinarmas upstream logistics delays fell 25%](https://shipper.id/en/case-studies/oki-sinarmas/): Shipper centralized log hauling with fixed schedules, single vendor coordination, and real-time tracking.
+- [Ona processes orders 50% faster](https://shipper.id/en/case-studies/ona/): Stock moved to a Shipper fulfillment center with automatic syncing and better packing procedures.
+- [Onda orders are delivered 30% faster](https://shipper.id/en/case-studies/onda/): Shipper placed stock in fulfillment centers for large and fast-moving SKUs.
+- [Onpoint’s warehouse is three times faster](https://shipper.id/en/case-studies/onpoint/): Stock was centralized in a fulfillment center for electronics and light goods, connected to every platform.
+- [Osmo is twice as fast in peak season](https://shipper.id/en/case-studies/osmo/): Shipper centralized stock with a workflow for small, high-value items.
+- [99% of Otoklix spare parts arrive on time](https://shipper.id/en/case-studies/otoklix/): Shipper set up a warehouse for many automotive SKUs, with stock always in sync.
+- [Otoparts transfers stay on schedule during campaigns](https://shipper.id/en/case-studies/otoparts/): Shipper manages pickup times, routes, and handovers, with real-time tracking.
+- [Raena added 30% more resellers in eastern Indonesia](https://shipper.id/en/case-studies/raena/): Shipper spread stock across its warehouse network, including eastern Indonesia.
+- [Ruparupa’s delivery SLA rose 40%](https://shipper.id/en/case-studies/rupa-rupa/): Shipper manages multiple couriers, SLA-based delivery schedules, COD, and returns in one flow.
+- [Satoria’s transfers between facilities are 30% faster](https://shipper.id/en/case-studies/satoria/): Shipper schedules pickups, plans routes, and tracks every movement.
+- [99% stock accuracy at 85 Semen Indonesia Distributions warehouses](https://shipper.id/en/case-studies/semen-indonesia/): Shipper took over operations at 85 warehouses, aligned stock processes, and unified their reporting.
+- [Sino-Pacific’s GMV beat its target](https://shipper.id/en/case-studies/sino-th/): Aloshop led strategy, content, live sessions, and influencers. Sino-Pacific kept handling its own fulfillment.
+- [Sosrait earned five stars on every marketplace](https://shipper.id/en/case-studies/sosrait/): Shipper tidied up warehouse processes, installed a WMS, and aligned orders across platforms.
+- [Tentang Anak processes orders 40% faster](https://shipper.id/en/case-studies/tentang-anak/): Shipper centralized stock in a fulfillment center and used the courier aggregator in major cities.
+- [Zinus returns and failed deliveries fell 35%](https://shipper.id/en/case-studies/zinus/): Shipper provides warehousing for large items, protective packaging, and specialist furniture couriers.
+
+## Bahasa Indonesia
+
+- [Jasa Logistik dan Fulfillment di Indonesia](https://shipper.id/): Pilih masalah logistik Anda dan temukan layanan yang cocok: fulfillment, contract logistics, freight forwarding, agregator kurir, dan e-commerce enabler.
+- [Jasa Fulfillment dan Gudang untuk Brand di Indonesia](https://shipper.id/services/fulfillment/): Serahkan penyimpanan stok, pick & pack, dan pengiriman ke Shipper. Tanya biaya fulfillment langsung lewat WhatsApp atau hitung perkiraannya.
+- [Contract Logistics di Indonesia](https://shipper.id/services/contract-logistics/): Transportasi darat, laut, dan kereta, freight forwarding domestik, hauling, dan logistik proyek dalam satu kontrak.
+- [Freight Forwarding Ekspor dan Impor Indonesia](https://shipper.id/services/freight-forwarding/): Pengiriman udara dan laut, bea cukai, bonded warehouse, dan pengiriman lanjutan ke gudang dalam satu layanan.
+- [E-Commerce Enabler, Aloshop by Shipper](https://shipper.id/services/enabler/): Aloshop mengelola toko marketplace, live shopping, affiliate, dan chat pelanggan untuk brand di Indonesia dan Asia Tenggara.
+- [Agregator Logistik, Banyak Kurir dalam Satu Dashboard](https://shipper.id/services/logistics-aggregator/): Bandingkan tarif, pilih kurir otomatis, kelola COD, dan lacak semua pengiriman dari satu sistem atau API.
+- [Bengkel Armada, Servis dan Perbaikan Truk](https://shipper.id/services/workshop/): Servis berkala, inspeksi, perbaikan mesin, dan suku cadang untuk CDE, CDD, Fuso, tronton, dan wingbox.

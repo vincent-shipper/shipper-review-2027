@@ -41,6 +41,7 @@
     wa.showModal();
   });
   $('#wa-buka').addEventListener('click', function () {
+    if (window.shipperWa) return; /* di WordPress, plugin Shipper WhatsApp yang membuka chat */
     waStatus.textContent = 'This is a prototype, so WhatsApp does not open yet. On the real site, a chat with Sales opens with the message above.';
   });
   $('#wa-salin').addEventListener('click', function () {
