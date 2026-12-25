@@ -50,7 +50,7 @@
       function () { teks.select(); waStatus.textContent = 'Belum tersalin. Teks sudah dipilih, tekan Ctrl+C atau Cmd+C.'; });
   });
 
-  var PESAN = { nama: 'Isi nama Anda.', perusahaan: 'Isi nama perusahaan.', telepon: 'Isi nomor WhatsApp, contoh 0812 3456 7890.' };
+  var PESAN = { nama: 'Isi nama Anda.', perusahaan: 'Isi nama perusahaan.', telepon: 'Isi nomor WhatsApp, contoh 0812 3456 7890.', setuju: 'Centang ini supaya kami boleh menghubungi Anda.' };
   function salah(el, t) {
     var id = el.id + '-salah', p = $('#' + id);
     if (!p) { p = document.createElement('p'); p.id = id; p.className = 'salah'; el.after(p); el.setAttribute('aria-describedby', id); }
@@ -70,6 +70,21 @@
       if (buruk[0]) buruk[0].focus();
     });
     lead.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true' && e.target.checkValidity()) salah(e.target, ''); });
+  }
+
+  /* ---------- navigasi samping: tandai bagian yang sedang dibaca ---------- */
+  var rel = $('.rel');
+  if (rel) {
+    var relLink = $$('a', rel), relBagian = relLink.map(function (a) { return $(a.getAttribute('href')); });
+    var tandai = function () {
+      var kini = -1;
+      relBagian.forEach(function (b, i) { if (b.getBoundingClientRect().top <= innerHeight * .4) kini = i; });
+      rel.classList.toggle('muncul', kini >= 0 && relBagian[relBagian.length - 1].getBoundingClientRect().bottom > innerHeight * .5);
+      relLink.forEach(function (a, i) { if (i === kini) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    };
+    addEventListener('scroll', tandai, { passive: true });
+    addEventListener('resize', tandai);
+    tandai();
   }
 
   /* ---------- video: foto dulu, video menyusul setelah halaman selesai dimuat ---------- */
@@ -281,7 +296,7 @@
   if (jual) {
     var TUGAS = {
       toko: ['Kelola toko', ['Katalog, harga, dan promo diperbarui', 'Chat pembeli dijawab tim customer service', 'Kesehatan toko dipantau'], 'Satu tim', 'untuk semua channel'],
-      live: ['Live shopping', ['Host dan studio disiapkan', 'Naskah dan produk unggulan dipilih', 'Hasil tiap sesi dilaporkan'], 'Peringkat 1', 'GMV TikTok Shop Partner Thailand, Juni 2025'],
+      live: ['Live shopping', ['Host dan studio disiapkan', 'Script dan produk unggulan dipilih', 'Hasil tiap sesi dilaporkan'], 'Peringkat 1', 'GMV TikTok Shop Partner Thailand, Juni 2025'],
       affiliate: ['Affiliate', ['Kreator dipilih sesuai produk', 'Sampel dikirim dari gudang', 'Komisi dan penjualan dipantau'], 'Top 3', 'GMV konten TikTok Shop Partner Thailand'],
       iklan: ['Iklan', ['Budget dibagi per channel', 'Materi iklan dibuat dan diuji', 'Biaya per pesanan dibandingkan'], 'Harian', 'penyesuaian iklan di tiap channel']
     };
